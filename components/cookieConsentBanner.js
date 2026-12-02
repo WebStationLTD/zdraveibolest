@@ -23,15 +23,51 @@ const CookieConsentBanner = () => {
     closeSettings,
   } = useConsent();
   const [externalMedia, setExternalMedia] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
+  const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
     if (settingsOpen) {
       setExternalMedia(preferences.externalMedia);
+      setAnalytics(preferences.analytics);
+      setMarketing(preferences.marketing);
     }
-  }, [settingsOpen, preferences.externalMedia]);
+  }, [
+    settingsOpen,
+    preferences.externalMedia,
+    preferences.analytics,
+    preferences.marketing,
+  ]);
 
   return (
     <>
+      {ready && hasDecision && !settingsOpen && (
+        <button
+          type="button"
+          onClick={openSettings}
+          className="fixed bottom-6 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#04737d] text-white shadow-lg transition-colors hover:bg-[#035057] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          aria-label="Настройки за бисквитки"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 3.2a8.8 8.8 0 1 0 8.7 7.4 2.2 2.2 0 0 1-2.1-2.6 2.2 2.2 0 0 1 1.2-2.4A8.8 8.8 0 0 0 12 3.2Z"
+            />
+            <circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none" />
+            <circle cx="13.2" cy="13.4" r="0.9" fill="currentColor" stroke="none" />
+            <circle cx="8.6" cy="15" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+      )}
+
       {ready && !hasDecision && (
         <section
           className="pointer-events-none fixed inset-x-0 bottom-3 z-[90] max-h-[calc(100dvh-1.5rem)] overflow-y-auto"
@@ -97,8 +133,8 @@ const CookieConsentBanner = () => {
                     Настройки за поверителност
                   </DialogTitle>
                   <p className="mt-2 text-sm leading-6 text-gray-600">
-                    Можете да промените избора си по всяко време от линка в
-                    долната част на сайта.
+                    Можете да промените избора си по всяко време от иконката
+                    долу вляво.
                   </p>
                 </div>
                 <button
@@ -127,39 +163,27 @@ const CookieConsentBanner = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-gray-200 p-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3
-                        id="external-media-heading"
-                        className="font-bold text-gray-900"
-                      >
-                        Външна медия
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-gray-600">
-                        Разрешава видеа от YouTube и карти от Google Maps. При
-                        зареждането им тези доставчици могат да получат технически
-                        данни за устройството и връзката Ви.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={externalMedia}
-                      aria-labelledby="external-media-heading"
-                      onClick={() => setExternalMedia((current) => !current)}
-                      className={`relative mt-1 h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04737d] ${
-                        externalMedia ? "bg-[#04737d]" : "bg-gray-300"
-                      }`}
-                    >
-                      <span
-                        className={`pointer-events-none absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                          externalMedia ? "left-1 translate-x-5" : "left-1"
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </div>
+                <PreferenceSwitch
+                  id="external-media"
+                  title="Външно съдържание"
+                  description="Видеа от YouTube и картата в страницата за контакт. Доставчиците получават технически данни едва след този избор."
+                  checked={externalMedia}
+                  onChange={setExternalMedia}
+                />
+                <PreferenceSwitch
+                  id="analytics"
+                  title="Статистика"
+                  description="Измерва посещенията и помага да виждаме кои страници са полезни."
+                  checked={analytics}
+                  onChange={setAnalytics}
+                />
+                <PreferenceSwitch
+                  id="marketing"
+                  title="Реклама"
+                  description="Измерва резултата от реклами. Не се прилага към формите за кандидатстване."
+                  checked={marketing}
+                  onChange={setMarketing}
+                />
 
               </div>
 
@@ -173,7 +197,9 @@ const CookieConsentBanner = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => savePreferences({ externalMedia })}
+                  onClick={() =>
+                    savePreferences({ externalMedia, analytics, marketing })
+                  }
                   className="min-h-11 cursor-pointer rounded-lg bg-[#04737d] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#035057] active:bg-[#023f45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04737d]"
                 >
                   Запази избора
@@ -188,3 +214,34 @@ const CookieConsentBanner = () => {
 };
 
 export default CookieConsentBanner;
+
+function PreferenceSwitch({ id, title, description, checked, onChange }) {
+  return (
+    <div className="rounded-xl border border-gray-200 p-4">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 id={`${id}-heading`} className="font-bold text-gray-900">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-gray-600">{description}</p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={checked}
+          aria-labelledby={`${id}-heading`}
+          onClick={() => onChange((current) => !current)}
+          className={`relative mt-1 h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04737d] ${
+            checked ? "bg-[#04737d]" : "bg-gray-300"
+          }`}
+        >
+          <span
+            className={`pointer-events-none absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+              checked ? "translate-x-5" : ""
+            }`}
+          />
+        </button>
+      </div>
+    </div>
+  );
+}

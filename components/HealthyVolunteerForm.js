@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
-import Link from "next/link";
+import ApplicationConsentFields from "./ApplicationConsentFields";
+import { consentSubmission } from "../lib/application-consent";
 
 // Gender options
 const GENDER_OPTIONS = [
@@ -51,9 +52,16 @@ const step3Schema = z.object({
   trial_type: z.array(z.string()).min(1, "Моля, изберете поне един тип проучване"),
   marketing_channels: z.array(z.string()).min(1, "Моля, отговорете на този въпрос"),
   other_channel_text: z.string().optional(),
-  privacy_consent: z.boolean().refine((val) => val === true, {
-    message: "Трябва да се съгласите с политиката за поверителност",
+  age_confirmation: z.boolean().refine((val) => val === true, {
+    message: "Потвърдете, че сте навършили 18 години.",
   }),
+  terms_accepted: z.boolean().refine((val) => val === true, {
+    message: "Приемете Условията за ползване, за да продължите.",
+  }),
+  health_data_consent: z.boolean().refine((val) => val === true, {
+    message: "Нужно е съгласие за обработване на данните за здравословното състояние.",
+  }),
+  future_trials_consent: z.boolean().optional(),
 });
 
 export default function HealthyVolunteerForm() {
@@ -77,7 +85,10 @@ export default function HealthyVolunteerForm() {
       medications: "",
       marketing_channels: [],
       other_channel_text: "",
-      privacy_consent: false,
+      age_confirmation: false,
+      terms_accepted: false,
+      health_data_consent: false,
+      future_trials_consent: false,
     }
   });
 
@@ -183,6 +194,7 @@ export default function HealthyVolunteerForm() {
         acf_trial_type: data.trial_type,
         acf_marketing_channel: data.marketing_channels,
         acf_marketing_field_other: data.marketing_channels.includes("Друго") ? data.other_channel_text : "",
+        ...consentSubmission(data, "healthy_volunteer"),
       };
 
 
@@ -840,34 +852,11 @@ export default function HealthyVolunteerForm() {
                 )}
               </div>
 
-              <div className="flex items-start gap-3 pt-4 border-t border-gray-200">
-                <input
-                  type="checkbox"
-                  id="privacy_consent"
-                  {...register("privacy_consent")}
-                  className="mt-1 w-4 h-4 text-[#2D8CFF] border-gray-300 rounded focus:ring-[#2D8CFF] cursor-pointer"
-                />
-                <label
-                  htmlFor="privacy_consent"
-                  className="text-sm text-gray-600 cursor-pointer"
-                >
-                  Съгласен съм личните ми данни да бъдат обработвани за целите
-                  на регистрация в базата данни за клинични проучвания, съгласно{" "}
-                  <Link
-                    href="/privacy-policy"
-                    className="text-[#2D8CFF] hover:underline"
-                    target="_blank"
-                  >
-                    Политика за поверителност
-                  </Link>
-                  . <span className="text-red-500">*</span>
-                </label>
-              </div>
-              {errors.privacy_consent && (
-                <p className="text-sm text-red-600">
-                  {errors.privacy_consent.message}
-                </p>
-              )}
+              <ApplicationConsentFields
+                idPrefix="healthy"
+                register={register}
+                errors={errors}
+              />
             </motion.div>
           )}
         </AnimatePresence>

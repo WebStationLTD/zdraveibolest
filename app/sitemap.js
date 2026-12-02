@@ -31,6 +31,7 @@ const STATIC_ROUTES = [
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/cookie-policy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/usloviya-za-polzvane", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 function toLastModified(modified) {

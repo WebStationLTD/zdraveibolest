@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { getServices } from "../services/services";
-import Link from "next/link";
+import ApplicationConsentFields from "./ApplicationConsentFields";
+import { consentSubmission } from "../lib/application-consent";
 import {
   ChevronDownIcon,
   ChevronUpIcon,
@@ -207,7 +208,10 @@ export default function StickyQuickRegister() {
     confirm_password: "",
     therapeutic_area: "",
     disease: "",
-    privacy_consent: false,
+    age_confirmation: false,
+    terms_accepted: false,
+    health_data_consent: false,
+    future_trials_consent: false,
   });
 
   // Load therapeutic areas
@@ -269,8 +273,12 @@ export default function StickyQuickRegister() {
       return "Паролата трябва да е минимум 6 символа";
     if (formData.password !== formData.confirm_password)
       return "Паролите не съвпадат";
-    if (!formData.privacy_consent)
-      return "Трябва да се съгласите с политиката за поверителност";
+    if (!formData.age_confirmation)
+      return "Потвърдете, че сте навършили 18 години.";
+    if (!formData.terms_accepted)
+      return "Приемете Условията за ползване, за да продължите.";
+    if (!formData.health_data_consent)
+      return "Нужно е съгласие за обработване на данните за здравословното състояние.";
     return null;
   };
 
@@ -295,6 +303,7 @@ export default function StickyQuickRegister() {
         password: formData.password,
         acf_therapeutic_area: formData.therapeutic_area,
         acf_current_diseases: formData.disease,
+        ...consentSubmission(formData, "quick_registration"),
       });
 
       if (result.success) {
@@ -606,32 +615,14 @@ export default function StickyQuickRegister() {
                   </div>
                 )}
 
-                {/* Privacy Consent */}
-                <div className="flex items-start gap-2">
-                  <input
-                    type="checkbox"
-                    id="quick_privacy"
-                    name="privacy_consent"
-                    checked={formData.privacy_consent}
-                    onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 text-[#04737d] border-gray-300 rounded focus:ring-[#04737d] cursor-pointer flex-shrink-0"
-                  />
-                  <label
-                    htmlFor="quick_privacy"
-                    className="text-[10px] text-gray-500 leading-tight"
-                  >
-                    Съгласен съм личните ми данни да бъдат обработвани за целите
-                    на регистрация в базата данни за клинични проучвания,
-                    съгласно{" "}
-                    <Link
-                      href="/privacy-policy"
-                      className="text-[#04737d] hover:underline"
-                    >
-                      Политика за поверителност
-                    </Link>
-                    .
-                  </label>
-                </div>
+                <ApplicationConsentFields
+                  idPrefix="quick"
+                  values={formData}
+                  onChange={(name, checked) =>
+                    setFormData((prev) => ({ ...prev, [name]: checked }))
+                  }
+                  errors={{}}
+                />
 
                 {/* Submit Button */}
                 <button

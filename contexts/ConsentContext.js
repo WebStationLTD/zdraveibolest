@@ -10,16 +10,20 @@ import {
 } from "react";
 
 const CONSENT_COOKIE = "zb_consent_v1";
-const CONSENT_VERSION = 1;
+const CONSENT_VERSION = 2;
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const ConsentContext = createContext(null);
 
-const currentPreferences = (externalMedia = false) => ({
+const currentPreferences = ({
+  externalMedia = false,
+  analytics = false,
+  marketing = false,
+} = {}) => ({
   necessary: true,
-  externalMedia,
-  analytics: false,
-  marketing: false,
+  externalMedia: Boolean(externalMedia),
+  analytics: Boolean(analytics),
+  marketing: Boolean(marketing),
 });
 
 function readConsentCookie() {
@@ -36,7 +40,9 @@ function readConsentCookie() {
     const parsed = JSON.parse(decodeURIComponent(raw));
     if (
       parsed.version !== CONSENT_VERSION ||
-      typeof parsed.preferences?.externalMedia !== "boolean"
+      typeof parsed.preferences?.externalMedia !== "boolean" ||
+      typeof parsed.preferences?.analytics !== "boolean" ||
+      typeof parsed.preferences?.marketing !== "boolean"
     ) {
       return null;
     }
@@ -44,7 +50,7 @@ function readConsentCookie() {
     return {
       version: CONSENT_VERSION,
       savedAt: parsed.savedAt,
-      preferences: currentPreferences(parsed.preferences.externalMedia),
+      preferences: currentPreferences(parsed.preferences),
     };
   } catch {
     return null;
@@ -77,7 +83,7 @@ export function ConsentProvider({ children }) {
       const nextConsent = {
         version: CONSENT_VERSION,
         savedAt: new Date().toISOString(),
-        preferences: currentPreferences(Boolean(preferences.externalMedia)),
+        preferences: currentPreferences(preferences),
       };
       const isRevokingExternalMedia =
         consent?.preferences.externalMedia &&
@@ -96,25 +102,34 @@ export function ConsentProvider({ children }) {
   );
 
   const acceptAll = useCallback(
-    () => savePreferences(currentPreferences(true)),
+    () =>
+      savePreferences({
+        externalMedia: true,
+        analytics: true,
+        marketing: true,
+      }),
     [savePreferences]
   );
 
   const rejectOptional = useCallback(
-    () => savePreferences(currentPreferences(false)),
+    () => savePreferences(currentPreferences()),
     [savePreferences]
   );
 
   const allowExternalMedia = useCallback(
-    () => savePreferences(currentPreferences(true)),
-    [savePreferences]
+    () =>
+      savePreferences({
+        ...(consent?.preferences ?? currentPreferences()),
+        externalMedia: true,
+      }),
+    [consent, savePreferences]
   );
 
   const value = useMemo(
     () => ({
       ready,
       hasDecision: Boolean(consent),
-      preferences: consent?.preferences ?? currentPreferences(false),
+      preferences: consent?.preferences ?? currentPreferences(),
       acceptAll,
       rejectOptional,
       savePreferences,

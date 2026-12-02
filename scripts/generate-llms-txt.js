@@ -61,7 +61,7 @@ lines.push(
 );
 lines.push("");
 lines.push(
-  "**Оператор:** „Диагностично-консултативен център Конвекс“ ООД · София 1680, ул. „Синанишко езеро“ № 9, офис 1 · тел. +359885900109 · info@zdraveibolest.bg · office@zdraveibolest.bg"
+  "**Оператор:** „Диагностично-консултативен център Конвекс“ ООД · София 1680, ул. „Синанишко езеро“ № 11А · тел. +359885900109 · info@zdraveibolest.bg · office@zdraveibolest.bg"
 );
 lines.push("");
 lines.push(
@@ -171,6 +171,12 @@ for (const [catName, items] of Object.entries(byCat).sort((a, b) =>
 lines.push("## Optional");
 lines.push(
   `- [Политика за поверителност](${SITE}/privacy-policy): GDPR и обработка на лични данни.`
+);
+lines.push(
+  `- [Политика за бисквитки](${SITE}/cookie-policy): бисквитки и външни технологии.`
+);
+lines.push(
+  `- [Условия за ползване](${SITE}/usloviya-za-polzvane): правила за ползване на сайта и регистрацията.`
 );
 lines.push(
   `- [Sitemap](${SITE}/sitemap.xml): Пълен машинен индекс на indexable URL-и.`

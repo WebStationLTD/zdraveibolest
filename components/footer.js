@@ -94,6 +94,12 @@ export default function Footer() {
             >
               Политика за бисквитки
             </Link>
+            <Link
+              href="/usloviya-za-polzvane"
+              className="text-white/85 transition-colors hover:text-[#fd9300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Условия за ползване
+            </Link>
             <button
               type="button"
               onClick={openSettings}
@@ -103,9 +109,34 @@ export default function Footer() {
             </button>
           </div>
 
-          {/* Copyright */}
-          <div className="text-center text-sm text-white/80">
-            All Rights Reserved &copy; Zdraveibolest {new Date().getFullYear()}
+          <div className="mt-6 border-t border-white/10 pt-4 text-[11px] leading-4 text-white/55">
+            <div className="grid gap-x-10 gap-y-2 md:grid-cols-2">
+              <p>
+                Администратор на сайта: „Диагностично-консултативен център
+                Конвекс“ ООД, ЕИК: 203882434. Седалище и адрес на управление:
+                гр. София, п.к. 1000, район Триадица, ул. „Три уши“ № 6, ет. 2,
+                ап. 2. Телефон:{" "}
+                <a href="tel:+35929051970" className="hover:text-[#fd9300]">
+                  +359 2 905 1970
+                </a>
+                . Имейл:{" "}
+                <a href="mailto:info@convex.bg" className="hover:text-[#fd9300]">
+                  info@convex.bg
+                </a>
+                .
+              </p>
+              <p>
+                Информацията, публикувана на този сайт, има информационен и
+                образователен характер и не представлява медицинска диагноза,
+                индивидуален медицински съвет или препоръка за започване,
+                изменение или прекратяване на лечение. При наличие на
+                здравословен проблем се консултирайте с квалифициран медицински
+                специалист.
+              </p>
+            </div>
+            <p className="mt-4 text-center text-xs text-white/70">
+              All Rights Reserved &copy; Zdraveibolest {new Date().getFullYear()}
+            </p>
           </div>
         </div>
       </div>

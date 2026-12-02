@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { useAuth } from "../contexts/AuthContext";
 import Link from "next/link";
+import ApplicationConsentFields from "./ApplicationConsentFields";
+import { consentSubmission } from "../lib/application-consent";
 
 // Diseases grouped by therapeutic area slug (identical to RegisterForm)
 const DISEASES_BY_AREA = {
@@ -248,9 +250,16 @@ const step2Schema = z.object({
   current_medications: z.string().optional(),
   smoking_status: z.string().optional(),
   additional_info: z.string().optional(),
-  privacy_consent: z.boolean().refine((val) => val === true, {
-    message: "Трябва да се съгласите с политиката за поверителност",
+  age_confirmation: z.boolean().refine((val) => val === true, {
+    message: "Потвърдете, че сте навършили 18 години.",
   }),
+  terms_accepted: z.boolean().refine((val) => val === true, {
+    message: "Приемете Условията за ползване, за да продължите.",
+  }),
+  health_data_consent: z.boolean().refine((val) => val === true, {
+    message: "Нужно е съгласие за обработване на данните за здравословното състояние.",
+  }),
+  future_trials_consent: z.boolean().optional(),
 });
 
 const STORAGE_KEY = "clinical_trial_form_data";
@@ -302,7 +311,10 @@ export default function ClinicalTrialMultistepForm({
       current_medications: "",
       smoking_status: "",
       additional_info: "",
-      privacy_consent: false,
+      age_confirmation: false,
+      terms_accepted: false,
+      health_data_consent: false,
+      future_trials_consent: false,
       hp_field: "",
     },
   });
@@ -343,8 +355,10 @@ export default function ClinicalTrialMultistepForm({
   // Pre-fill form with user data on mount
   useEffect(() => {
     if (user && !authLoading) {
-      // ВАЖНО: Винаги инициализирай privacy_consent с false
-      setValue("privacy_consent", false);
+      setValue("age_confirmation", false);
+      setValue("terms_accepted", false);
+      setValue("health_data_consent", false);
+      setValue("future_trials_consent", false);
 
       
       // Check if we have saved form data in session storage
@@ -353,6 +367,10 @@ export default function ClinicalTrialMultistepForm({
         try {
           const parsedData = JSON.parse(savedData);
           delete parsedData.privacy_consent;
+          delete parsedData.age_confirmation;
+          delete parsedData.terms_accepted;
+          delete parsedData.health_data_consent;
+          delete parsedData.future_trials_consent;
           delete parsedData.website;
           delete parsedData.hp_field;
           // Приложи sessionStorage данните
@@ -410,12 +428,19 @@ export default function ClinicalTrialMultistepForm({
     try {
       const parsedData = JSON.parse(savedData);
       delete parsedData.privacy_consent;
+      delete parsedData.age_confirmation;
+      delete parsedData.terms_accepted;
+      delete parsedData.health_data_consent;
+      delete parsedData.future_trials_consent;
       delete parsedData.website;
       delete parsedData.hp_field;
       Object.keys(parsedData).forEach((key) => {
         setValue(key, parsedData[key]);
       });
-      setValue("privacy_consent", false);
+      setValue("age_confirmation", false);
+      setValue("terms_accepted", false);
+      setValue("health_data_consent", false);
+      setValue("future_trials_consent", false);
       setValue("hp_field", "");
     } catch (e) {
       console.error("Error parsing saved form data:", e);
@@ -425,7 +450,16 @@ export default function ClinicalTrialMultistepForm({
   // Save form data to sessionStorage on every change
   useEffect(() => {
     if (Object.keys(watchedFields).length > 0) {
-      const { privacy_consent, website, hp_field, ...fieldsToSave } = watchedFields;
+      const {
+        privacy_consent,
+        age_confirmation,
+        terms_accepted,
+        health_data_consent,
+        future_trials_consent,
+        website,
+        hp_field,
+        ...fieldsToSave
+      } = watchedFields;
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fieldsToSave));
     }
   }, [watchedFields]);
@@ -613,7 +647,7 @@ export default function ClinicalTrialMultistepForm({
         current_medications: data.current_medications || user?.current_medications || user?.acf_current_medications || "",
         smoking_status: data.smoking_status || user?.smoking_status || user?.acf_smoking_status || "",
         additional_health_info: data.additional_info || user?.additional_info || user?.acf_additional_health_info || "",
-        privacy_consent: !!data.privacy_consent,
+        ...consentSubmission(data, "patient"),
       };
       if (data.hp_field) {
         applicationData.hp_field = data.hp_field;
@@ -666,7 +700,10 @@ export default function ClinicalTrialMultistepForm({
     setValue("current_medications", user?.current_medications || user?.acf_current_medications || "");
     setValue("smoking_status", user?.smoking_status || user?.acf_smoking_status || "");
     setValue("additional_info", user?.additional_info || user?.acf_additional_health_info || "");
-    setValue("privacy_consent", false);
+    setValue("age_confirmation", false);
+    setValue("terms_accepted", false);
+    setValue("health_data_consent", false);
+    setValue("future_trials_consent", false);
     setValue("hp_field", "");
   };
 
@@ -1131,33 +1168,11 @@ export default function ClinicalTrialMultistepForm({
                 />
               </div>
 
-              <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  id="privacy_consent"
-                  {...register("privacy_consent")}
-                  className="mt-1 w-4 h-4 text-[#04737d] border-gray-300 rounded focus:ring-[#04737d] cursor-pointer"
-                />
-                <label
-                  htmlFor="privacy_consent"
-                  className="text-sm text-gray-600"
-                >
-                  Съгласен съм личните ми данни да бъдат обработвани за целите
-                  на регистрация в базата данни за клинични проучвания, съгласно{" "}
-                  <Link
-                    href="/privacy-policy"
-                    className="text-[#04737d] hover:underline"
-                  >
-                    Политика за поверителност
-                  </Link>
-                  . <span className="text-red-500">*</span>
-                </label>
-              </div>
-              {errors.privacy_consent && (
-                <p className="text-sm text-red-600">
-                  {errors.privacy_consent.message}
-                </p>
-              )}
+              <ApplicationConsentFields
+                idPrefix="patient"
+                register={register}
+                errors={errors}
+              />
             </motion.div>
           )}
         </AnimatePresence>

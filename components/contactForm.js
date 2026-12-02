@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Swal from "sweetalert2";
+import Link from "next/link";
 
 const URL_FORM =
   "https://zdraveibolest.admin-panels.com/wp-json/contact-form-7/v1/contact-forms/6/feedback";
@@ -193,18 +194,36 @@ export default function ContactForm() {
                 className={`${fieldClass} resize-none`}
                 defaultValue={""}
               />
+              <div className="mt-2.5 space-y-2 border-l-2 border-[#04737d]/35 pl-3 text-[13px] leading-5 text-gray-500">
+                <p>
+                  Моля, не посочвайте в тази форма данни относно Вашето
+                  здравословно състояние, диагнози, проведено лечение или
+                  друга медицинска информация. За запитване относно участие в
+                  клинично изпитване използвайте предназначената за това
+                  регистрационна форма.
+                </p>
+                <p>
+                  Предоставените от Вас данни ще бъдат обработвани от
+                  „Диагностично-консултативен център Конвекс“ ООД с цел отговор
+                  на Вашето запитване.{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className="text-[#04737d] underline underline-offset-2 hover:text-[#035057]"
+                  >
+                    Политика за поверителност
+                  </Link>
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="mt-8 flex justify-end">
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-8 py-3 bg-[#04737d] hover:bg-[#035057] text-white font-medium rounded-lg transition-colors shadow-sm disabled:opacity-50"
-            >
-              Изпрати запитване
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-6 w-full rounded-lg bg-[#04737d] px-8 py-3 font-medium text-white transition-colors hover:bg-[#035057] disabled:opacity-50"
+          >
+            Изпрати запитване
+          </button>
         </div>
       </form>
     </div>

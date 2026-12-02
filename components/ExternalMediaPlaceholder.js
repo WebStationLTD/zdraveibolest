@@ -45,7 +45,7 @@ export default function ExternalMediaPlaceholder({
           }`}
         >
           За да се зареди съдържанието от {service}, разрешете категория
-          „Външна медия“.
+          „Външно съдържание“.
         </p>
         <button
           type="button"

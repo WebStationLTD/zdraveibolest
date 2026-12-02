@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import ApplicationConsentFields from "./ApplicationConsentFields";
+import { consentSubmission } from "../lib/application-consent";
 
 // Slug-овете от WordPress API съвпадат директно с ключовете в DISEASES_BY_AREA - не е нужно mapping или normalization!
 
@@ -212,7 +214,10 @@ export default function RegisterForm({
     last_name: "",
     therapeutic_area: "",
     disease: "",
-    privacy_consent: false,
+    age_confirmation: false,
+    terms_accepted: false,
+    health_data_consent: false,
+    future_trials_consent: false,
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -275,8 +280,17 @@ export default function RegisterForm({
       newErrors.therapeutic_area = "Моля, изберете терапевтична област";
     }
 
-    if (!formData.privacy_consent) {
-      newErrors.privacy_consent = "Трябва да се съгласите с политиката за поверителност";
+    if (!formData.age_confirmation) {
+      newErrors.age_confirmation = "Потвърдете, че сте навършили 18 години.";
+    }
+
+    if (!formData.terms_accepted) {
+      newErrors.terms_accepted = "Приемете Условията за ползване, за да продължите.";
+    }
+
+    if (!formData.health_data_consent) {
+      newErrors.health_data_consent =
+        "Нужно е съгласие за обработване на данните за здравословното състояние.";
     }
 
     setErrors(newErrors);
@@ -301,6 +315,7 @@ export default function RegisterForm({
         last_name: formData.last_name,
         acf_therapeutic_area: formData.therapeutic_area,
         acf_current_diseases: formData.disease,
+        ...consentSubmission(formData, "registration"),
       });
 
       if (result.success) {
@@ -582,32 +597,17 @@ export default function RegisterForm({
         )}
       </div>
 
-      {/* Privacy Consent */}
-      <div>
-        <div className="flex items-start gap-3">
-          <input
-            type="checkbox"
-            id="privacy_consent"
-            name="privacy_consent"
-            checked={formData.privacy_consent}
-            onChange={handleChange}
-            className={`mt-1 w-4 h-4 flex-shrink-0 rounded border-gray-300 text-[#04737d] focus:ring-[#04737d] cursor-pointer ${
-              errors.privacy_consent ? "border-red-300" : ""
-            }`}
-          />
-          <label htmlFor="privacy_consent" className="text-sm text-gray-600 leading-relaxed cursor-pointer">
-            Съгласен съм личните ми данни да бъдат обработвани за целите на
-            регистрация в базата данни за клинични проучвания, съгласно{" "}
-            <Link href="/privacy-policy" className="text-[#04737d] hover:text-[#035057] underline">
-              Политика за поверителност
-            </Link>
-            . <span className="text-red-500">*</span>
-          </label>
-        </div>
-        {errors.privacy_consent && (
-          <p className="mt-1 text-sm text-red-600">{errors.privacy_consent}</p>
-        )}
-      </div>
+      <ApplicationConsentFields
+        idPrefix="register"
+        values={formData}
+        onChange={(name, checked) => {
+          setFormData((prev) => ({ ...prev, [name]: checked }));
+          if (errors[name]) {
+            setErrors((prev) => ({ ...prev, [name]: "" }));
+          }
+        }}
+        errors={errors}
+      />
 
       {/* Submit Button */}
       <button

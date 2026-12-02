@@ -4,7 +4,7 @@
 
 Език: **български (bg_BG)**. Аудитория: пациенти, близки и здравно грамотни граждани в България. Сайтът **не замества** медицинска консултация с лекар.
 
-**Оператор:** „Диагностично-консултативен център Конвекс“ ООД · София 1680, ул. „Синанишко езеро“ № 9, офис 1 · тел. +359885900109 · info@zdraveibolest.bg · office@zdraveibolest.bg
+**Оператор:** „Диагностично-консултативен център Конвекс“ ООД · София 1680, ул. „Синанишко езеро“ № 11А · тел. +359885900109 · info@zdraveibolest.bg · office@zdraveibolest.bg
 
 **Архитектура:** Headless WordPress (CMS) + Next.js frontend. Пълен URL индекс: [sitemap.xml](https://zdraveibolest.bg/sitemap.xml). Структурирани данни: Organization + WebSite + MedicalWebPage (JSON-LD).
 
@@ -18,21 +18,21 @@
 - [Контакти](https://zdraveibolest.bg/contact): Форма, телефон, имейл и карта.
 
 ## Здравна информация
-- [Статии (hub)](https://zdraveibolest.bg/kategoriya/statii): Каталог от 64+ здравни статии на разбираем език.
+- [Статии (hub)](https://zdraveibolest.bg/kategoriya/statii): Каталог от 78+ здравни статии на разбираем език.
 - [Подкасти](https://zdraveibolest.bg/kategoriya/podkasti): Аудио съдържание (hub).
 - [Blog alias](https://zdraveibolest.bg/blog): Пренасочва канонично към /kategoriya/statii.
 
 ## Терапевтични области
-- [Пулмология](https://zdraveibolest.bg/kategoriya/pulmologiya): Статии и информация за пулмология (8 публикации).
+- [Пулмология](https://zdraveibolest.bg/kategoriya/pulmologiya): Статии и информация за пулмология (16 публикации).
 - [Ревматология](https://zdraveibolest.bg/kategoriya/revmatologiya): Статии и информация за ревматология (4 публикации).
-- [Кардиология](https://zdraveibolest.bg/kategoriya/kardiologiya): Статии и информация за кардиология (8 публикации).
+- [Кардиология](https://zdraveibolest.bg/kategoriya/kardiologiya): Статии и информация за кардиология (9 публикации).
 - [Неврология](https://zdraveibolest.bg/kategoriya/nevrologiya): Статии и информация за неврология (5 публикации).
 - [Нефрология](https://zdraveibolest.bg/kategoriya/nefrologiya): Статии и информация за нефрология (2 публикации).
 - [Гастроентерология](https://zdraveibolest.bg/kategoriya/gastroenterologiya): Статии и информация за гастроентерология (6 публикации).
 - [Ендокринология](https://zdraveibolest.bg/kategoriya/endokrinologiya): Статии и информация за ендокринология (6 публикации).
 - [Онкология](https://zdraveibolest.bg/kategoriya/onkologiya): Статии и информация за онкология (6 публикации).
-- [Алергология](https://zdraveibolest.bg/kategoriya/alergologiya): Статии и информация за алергология (5 публикации).
-- [Дерматология](https://zdraveibolest.bg/kategoriya/dermatologiya): Статии и информация за дерматология (10 публикации).
+- [Алергология](https://zdraveibolest.bg/kategoriya/alergologiya): Статии и информация за алергология (6 публикации).
+- [Дерматология](https://zdraveibolest.bg/kategoriya/dermatologiya): Статии и информация за дерматология (15 публикации).
 - [Хематология](https://zdraveibolest.bg/kategoriya/hematologiya): Статии и информация за хематология (2 публикации).
 - [Акушер-гинекология](https://zdraveibolest.bg/kategoriya/akusher-ginekologiya): Статии и информация за акушер-гинекология (7 публикации).
 
@@ -44,27 +44,23 @@
 - [Пътят на пациента](https://zdraveibolest.bg/patiat-na-patsienta): Стъпки от първи контакт до финално посещение.
 - [Често задавани въпроси](https://zdraveibolest.bg/chesto-zadavani-vaprosi): FAQ за безопасност, права и възнаграждение.
 
-## Публикации (96 статии)
+## Публикации (100 статии)
 Всички публикации са на `/blog/{slug}` с JSON-LD тип MedicalWebPage.
 
 ### Акушер-гинекология
 - [Бактериална вагиноза](https://zdraveibolest.bg/blog/bakterialna-vaginoza)
 - [Маточни миоми (фиброиди)](https://zdraveibolest.bg/blog/matochni-miomi-fibroidi)
 - [Прееклампсия](https://zdraveibolest.bg/blog/preeklampsiya)
-- [Синдром на поликистозните яйчници (СПКЯ)](https://zdraveibolest.bg/blog/sindrom-na-polikistoznite-yajchniczi-sp)
 - [Синдром на поликистозните яйчници (СПКЯ): Кои ранни признаци не бива да пренебрегвате?](https://zdraveibolest.bg/blog/spkya-koi-ranni-priznaczi-ne-biva-da-pren)
 - [Тазова ендометриоза](https://zdraveibolest.bg/blog/tazova-endometrioza)
 - [Човешки папиломен вирус (HPV)](https://zdraveibolest.bg/blog/choveshki-papilomen-virus-hpv)
 
 ### Алергология
-- [Алергичен ринит (сенна хрема) – когато въздухът става предизвикателство](https://zdraveibolest.bg/blog/alergichen-rinit-senna-hrema-kogato)
-- [Ангиоедем (оток на Квинке) – когато подуването не е просто алергия](https://zdraveibolest.bg/blog/angioedem-otok-na-kvinke-kogato-pod)
-- [Копривна треска (Уртикария) – когато кожата реагира неочаквано](https://zdraveibolest.bg/blog/koprivna-treska-urtikariya-kogato-k)
+- [Алергична астма и алергии: Каква е връзката и как да ги овладеем?](https://zdraveibolest.bg/blog/alergichna-astma-i-alergii-kakva-e-vrazkata-i-kak-da-gi-ovladeem)
 - [Хронична идиопатична уртикария: 8 отключващи фактора](https://zdraveibolest.bg/blog/hronichna-idiopatichna-urtikariya-8-prich)
 - [Хронична уртикария: Причини, симптоми, лечение](https://zdraveibolest.bg/blog/hronichna-urtikariya-prichini-simptomi)
 
 ### Гастроентерология
-- [Болест на Крон](https://zdraveibolest.bg/blog/bolest-na-kron)
 - [Гастроезофагеална рефлуксна болест (рефлукс): Симптоми, диагностика, лечение](https://zdraveibolest.bg/blog/gastroezofagealna-refluksna-bolest)
 - [Какво представлява Целиакия?](https://zdraveibolest.bg/blog/kakvo-predstavlyava-czeliakiya)
 - [Синдром на раздразненото черво](https://zdraveibolest.bg/blog/sindrom-na-razdraznenoto-chervo)
@@ -75,19 +71,19 @@
 - [Атопичен дерматит](https://zdraveibolest.bg/blog/atopichen-dermatit)
 - [Витилиго: Симптоми, диагностика, лечение](https://zdraveibolest.bg/blog/vitiligo-simptomi-diagnostika-lechen)
 - [Генитален херпес](https://zdraveibolest.bg/blog/genitalen-herpes)
+- [Генитален херпес и бременност: Рискове, симптоми и безопасно раждане](https://zdraveibolest.bg/blog/genitalen-herpes-i-bremennost-riskove-simptomi-i-bezopasno-razhdane)
+- [Генитален херпес: Отговори на най-честите въпроси](https://zdraveibolest.bg/blog/genitalen-herpes-otgovori-na-naj-chestite-vaprosi)
 - [Имам ли генитален херпес: Как да го познаем?](https://zdraveibolest.bg/blog/imam-li-genitalen-herpes-kak-da-go-pozn)
 - [Какво провокира обострянето на гениталния херпес?](https://zdraveibolest.bg/blog/kakvo-provokira-obostryaneto-na-genit)
 - [Контрол на рецидивите при генитален херпес – как да се справите?](https://zdraveibolest.bg/blog/kontrol-na-reczidivite-pri-genitalen-h)
 - [Псориазис](https://zdraveibolest.bg/blog/psoriazis)
 - [Сексуален живот с генитален херпес: Възможно ли е да бъде пълноценен?](https://zdraveibolest.bg/blog/seksualen-zhivot-s-genitalen-herpes-va)
+- [Херпес зостер: Симптоми, причини, усложнения](https://zdraveibolest.bg/blog/herpes-zoster-simptomi-prichini-uslozhneniya)
+- [Херпес на устните: Как да се справите с домашни средства?](https://zdraveibolest.bg/blog/herpes-na-ustnite-kak-da-se-spravite-s-domashni-sredstva)
+- [Херпес по устните: Симптоми, причини и ефективно лечение](https://zdraveibolest.bg/blog/herpes-po-ustnite-simptomi-prichini-i-efektivno-lechenie)
 - [HSV-1 срещу HSV-2: Всичко, което трябва да знаете за двата типа херпес](https://zdraveibolest.bg/blog/hsv-1-sresthu-hsv-2-vsichko-koeto-tryabva-da-znaete)
 
 ### Ендокринология
-- [Затлъстяване – хронично състояние, което може да бъде променено](https://zdraveibolest.bg/blog/zatlastyavane-hronichno-sastoyanie-ko)
-- [Захарен диабет тип 2](https://zdraveibolest.bg/blog/zaharen-diabet-tip-2)
-- [Метаболитен синдром](https://zdraveibolest.bg/blog/metaboliten-sindrom)
-- [Повишена функция на щитовидната жлеза (Хипертиреоидизъм)](https://zdraveibolest.bg/blog/povishena-funkcziya-na-sthitovidnata-zhlez)
-- [Поднормена функция на щитовидната жлеза (Хипотиреоидизъм)](https://zdraveibolest.bg/blog/podnormena-funkcziya-na-sthitovidnata-zhl)
 - [Хиперлипидемия – какво представлява?](https://zdraveibolest.bg/blog/hiperlipidemiya-kakvo-predstavlyava)
 
 ### Кардиология
@@ -97,6 +93,7 @@
 - [Нарушения на сърдечния ритъм (Аритмии) – когато сърцето забравя такта си](https://zdraveibolest.bg/blog/narusheniya-na-sardechniya-ritam-aritmii)
 - [Предсърдно мъждене – как да го познаете?](https://zdraveibolest.bg/blog/predsardno-mazhdene-kak-da-go-poznae)
 - [Предсърдно мъждене – когато сърдечният ритъм стане неравномерен](https://zdraveibolest.bg/blog/predsardno-mazhdene-kogato-sardechni)
+- [Предсърдно мъждене: Симптоми, причини и съвременно лечение](https://zdraveibolest.bg/blog/predsardno-mazhdene-simptomi-prichini-i-savremenno-lechenie)
 - [Сърдечна недостатъчност](https://zdraveibolest.bg/blog/sardechna-nedostatachnost)
 - [Хипертония](https://zdraveibolest.bg/blog/hipertoniya)
 
@@ -113,7 +110,6 @@
 
 ### Нефрология
 - [Диабетна нефропатия – когато захарта уврежда бъбреците](https://zdraveibolest.bg/blog/diabetna-nefropatiya-kogato-zaharta)
-- [Хронично бъбречно заболяване](https://zdraveibolest.bg/blog/hronichno-babrechno-zabolyavane)
 
 ### Онкология
 - [Лимфом – тихата „кръвна болест“](https://zdraveibolest.bg/blog/limfom-tihata-kravna-bolest)
@@ -126,15 +122,23 @@
 ### Подкасти
 - [Белодробните заболявания – симптоми, диагностика и лечение](https://zdraveibolest.bg/blog/belodrobnite-zabolyavaniya-simptomi)
 - [Генитален херпес и лечение на херпес симеплекс тип 2 инфекция](https://zdraveibolest.bg/blog/genitalen-herpes-i-lechenie-na-herpes-s)
+- [Дерматологията отблизо: Един откровен разговор с д-р Цветанова, дерматолог](https://zdraveibolest.bg/blog/dermatologiyata-otblizo-razgovor-s-d-r-tsvetanova)
 
 ### Пулмология
 - [5 ранни симптоми на ХОББ, които не бива да пренебрегвате](https://zdraveibolest.bg/blog/5-ranni-priznaka-na-hobb-koito-ne-biva-d)
+- [7 признака, че астмата не е под контрол: Как да ги разпознаем?](https://zdraveibolest.bg/blog/7-priznaka-che-astmata-ne-e-pod-kontrol-kak-da-gi-razpoznaem)
 - [Астма – когато дишането става предизвикателство](https://zdraveibolest.bg/blog/astma-kogato-dishaneto-stava-predizv)
 - [Белодробната артериална хипертония: Симптоми, диагностика, лечение](https://zdraveibolest.bg/blog/belodrobnata-arterialna-hipertoniya)
 - [Бронхиална астма: Причини, симптоми, диагностика и съвременно лечение](https://zdraveibolest.bg/blog/bronhialna-astma-prichini-simptomi-di)
 - [Бронхиектазии – когато кашлицата не спира](https://zdraveibolest.bg/blog/bronhiektazii-kogato-kashliczata-ne-s)
+- [Инхалатор за астма: Как да го ползваме правилно?](https://zdraveibolest.bg/blog/inhalator-za-astma-kak-da-go-polzvame-pravilno)
+- [Какво отключва астмата: Основни тригери и разпознаване на симптомите?](https://zdraveibolest.bg/blog/kakvo-otklyuchva-astmata-naj-chestite-trigeri-za-pristap)
+- [Мога ли да спортувам, ако имам астма?](https://zdraveibolest.bg/blog/moga-li-da-sportuvam-ako-imam-astma)
+- [Нощна астма: Защо симптомите се влошават по време на сън?](https://zdraveibolest.bg/blog/nosthna-astma-zastho-simptomite-se-vloshavat-po-vreme-na-san)
 - [Пневмония: Симптоми, диагноза, лечение](https://zdraveibolest.bg/blog/pnevmoniya)
 - [Пневмоторакс – когато въздухът излиза извън белия дроб](https://zdraveibolest.bg/blog/pnevmotoraks-kogato-vazduhat-izliz)
+- [Спиране на лекарствата за астма: Рискове и правилен подход](https://zdraveibolest.bg/blog/spirane-na-lekarstvata-za-astma-riskove-i-pravilen-podhod)
+- [Студеният въздух и астмата: Как да се предпазим през зимата?](https://zdraveibolest.bg/blog/studeniyat-vazduh-i-astmata-kak-da-se-predpazim-prez-zimata)
 - [Хронична обструктивна белодробна болест (ХОББ)](https://zdraveibolest.bg/blog/hronichna-obstruktivna-belodrobna-bo)
 
 ### Ревматология
@@ -173,5 +177,7 @@
 
 ## Optional
 - [Политика за поверителност](https://zdraveibolest.bg/privacy-policy): GDPR и обработка на лични данни.
+- [Политика за бисквитки](https://zdraveibolest.bg/cookie-policy): бисквитки и външни технологии.
+- [Условия за ползване](https://zdraveibolest.bg/usloviya-za-polzvane): правила за ползване на сайта и регистрацията.
 - [Sitemap](https://zdraveibolest.bg/sitemap.xml): Пълен машинен индекс на indexable URL-и.
 - [Robots](https://zdraveibolest.bg/robots.txt): Правила за crawl; auth маршрути са disallow.
