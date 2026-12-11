@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { APPLICATION_CONSENT } from "../lib/application-consent";
 
@@ -16,6 +17,7 @@ function ConsentCheckbox({
   values,
   onChange,
   children,
+  textClass = "text-[13px] leading-5 text-gray-600",
 }) {
   const field = register
     ? register(name)
@@ -31,7 +33,7 @@ function ConsentCheckbox({
         <input id={id} type="checkbox" className={checkboxClass} {...field} />
         <label
           htmlFor={id}
-          className="cursor-pointer text-[13px] leading-5 text-gray-600"
+          className={`cursor-pointer ${textClass}`}
         >
           {children || text}
           {required ? <span className="text-red-500"> *</span> : null}
@@ -51,11 +53,15 @@ export default function ApplicationConsentFields({
   onChange,
   errors = {},
 }) {
+  const [expanded, setExpanded] = useState(false);
   const fieldError = (name) => errors[name]?.message || errors[name] || "";
+  const longTextClass = expanded
+    ? "text-[13px] leading-5 text-gray-600"
+    : "line-clamp-2 text-[13px] leading-5 text-gray-600";
 
   return (
     <div className="space-y-3 rounded-lg bg-[#f4f8f8] px-3 py-3 sm:px-4">
-      <p className="text-[13px] leading-5 text-gray-600">
+      <p className={longTextClass}>
         {APPLICATION_CONSENT.notice}{" "}
         <Link
           href="/privacy-policy"
@@ -122,16 +128,25 @@ export default function ApplicationConsentFields({
         register={register}
         values={values}
         onChange={onChange}
+        textClass={longTextClass}
       />
       <ConsentCheckbox
         id={`${idPrefix}-future`}
         name="future_trials_consent"
         text={APPLICATION_CONSENT.future}
         error={fieldError("future_trials_consent")}
+        textClass={longTextClass}
         register={register}
         values={values}
         onChange={onChange}
       />
+      <button
+        type="button"
+        onClick={() => setExpanded((current) => !current)}
+        className="text-[13px] font-semibold text-[#04737d] underline underline-offset-2 hover:text-[#035057]"
+      >
+        {expanded ? "Вижте по-малко" : "Вижте повече"}
+      </button>
     </div>
   );
 }

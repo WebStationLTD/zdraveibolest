@@ -649,9 +649,6 @@ export default function ClinicalTrialMultistepForm({
         additional_health_info: data.additional_info || user?.additional_info || user?.acf_additional_health_info || "",
         ...consentSubmission(data, "patient"),
       };
-      if (data.hp_field) {
-        applicationData.hp_field = data.hp_field;
-      }
 
       if (isAuthenticated) {
         applicationData.applicant_id = user.id || user.user_id;
@@ -840,13 +837,13 @@ export default function ClinicalTrialMultistepForm({
           className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
           aria-hidden="true"
         >
-          <label htmlFor="hp_field">Company</label>
+          <label htmlFor="hp_field">Оставете празно</label>
           <input
             type="text"
             id="hp_field"
-            name="hp_field"
             tabIndex={-1}
             autoComplete="off"
+            readOnly
             {...register("hp_field")}
           />
         </div>

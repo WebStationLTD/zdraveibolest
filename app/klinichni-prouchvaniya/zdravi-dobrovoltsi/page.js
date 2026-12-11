@@ -15,9 +15,7 @@ import {
   CalendarDaysIcon,
   ClipboardDocumentCheckIcon,
   HeartIcon,
-  ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronDownIcon,
 } from "@heroicons/react/24/outline";
 
 const steps = [
@@ -107,12 +105,17 @@ const compensationReasons = [
   },
 ];
 
-const quickLinks = [
-  { name: "Как работи", href: "#how-it-works" },
-  { name: "Стъпките", href: "#steps" },
-  { name: "Възнаграждение", href: "#safety" },
-  { name: "Кандидатствай", href: "#apply-form" },
-];
+function scrollToApply(event) {
+  const form = document.getElementById("apply-form");
+  if (!form) return;
+  event.preventDefault();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function stepSize(container) {
+  const card = container.querySelector(":scope > div");
+  return (card?.offsetWidth ?? 400) + 24;
+}
 
 function disableYoutubeCaptions(player) {
   try {
@@ -206,36 +209,51 @@ function VolunteerVideo() {
 }
 
 export default function ZdraviDobrovolciPage() {
-  const [quickLinksOpen, setQuickLinksOpen] = useState(false);
   const stepsRef = useRef(null);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [dotCount, setDotCount] = useState(1);
 
-  const scrollSteps = (direction) => {
-    if (stepsRef.current) {
-      const card = stepsRef.current.querySelector("div");
-      const cardWidth = (card?.offsetWidth ?? 400) + 24; // card + gap-6
-      const currentScroll = stepsRef.current.scrollLeft;
-      const maxScroll = stepsRef.current.scrollWidth - stepsRef.current.clientWidth;
-      
-      if (direction === "right") {
-        // Check if at the end
-        if (currentScroll >= maxScroll - 10) {
-          // Loop back to start
-          stepsRef.current.scrollTo({
-            left: 0,
-            behavior: "smooth",
-          });
-          setCurrentSlideIndex(0);
-        } else {
-          // Scroll right
-          stepsRef.current.scrollBy({
-            left: cardWidth,
-            behavior: "smooth",
-          });
-          setCurrentSlideIndex((prev) => Math.min(prev + 1, steps.length - 1));
-        }
-      }
+  useEffect(() => {
+    const container = stepsRef.current;
+    if (!container) return;
+
+    const measure = () => {
+      const size = stepSize(container);
+      const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+      const count = Math.max(1, Math.round(maxScroll / size) + 1);
+      setDotCount(count);
+      setCurrentSlideIndex((index) => Math.min(index, count - 1));
+    };
+
+    const onScroll = () => {
+      const size = stepSize(container);
+      const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+      const count = Math.max(1, Math.round(maxScroll / size) + 1);
+      const atEnd = container.scrollLeft >= maxScroll - 8;
+      const index = atEnd ? count - 1 : Math.round(container.scrollLeft / size);
+      setCurrentSlideIndex(Math.min(index, count - 1));
+    };
+
+    measure();
+    container.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      container.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const scrollSteps = () => {
+    if (!stepsRef.current) return;
+    const container = stepsRef.current;
+    const size = stepSize(container);
+    const maxScroll = container.scrollWidth - container.clientWidth;
+
+    if (container.scrollLeft >= maxScroll - 10) {
+      container.scrollTo({ left: 0, behavior: "smooth" });
+      return;
     }
+    container.scrollBy({ left: size, behavior: "smooth" });
   };
 
   return (
@@ -282,6 +300,7 @@ export default function ZdraviDobrovolciPage() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="#apply-form"
+                  onClick={scrollToApply}
                   className="inline-flex items-center gap-2 bg-[#2D8CFF] hover:bg-[#1a6fd4] text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                 >
                   Кандидатствай
@@ -373,18 +392,15 @@ export default function ZdraviDobrovolciPage() {
           <div className="flex flex-col items-center gap-4 mt-6">
             {/* Dots indicator */}
             <div className="flex items-center gap-2">
-              {steps.map((_, index) => (
+              {Array.from({ length: dotCount }, (_, index) => (
                 <button
                   key={index}
                   onClick={() => {
                     if (stepsRef.current) {
-                      const card = stepsRef.current.querySelector("div");
-                      const cardWidth = (card?.offsetWidth ?? 400) + 24;
                       stepsRef.current.scrollTo({
-                        left: cardWidth * index,
+                        left: stepSize(stepsRef.current) * index,
                         behavior: "smooth",
                       });
-                      setCurrentSlideIndex(index);
                     }
                   }}
                   className={`transition-all duration-300 rounded-full ${
@@ -399,7 +415,7 @@ export default function ZdraviDobrovolciPage() {
             
             {/* Next button only */}
             <button
-              onClick={() => scrollSteps("right")}
+              onClick={scrollSteps}
               className="w-12 h-12 rounded-full bg-[#2D8CFF] text-white hover:bg-[#1a6fd4] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-lg"
               aria-label="Следваща стъпка"
             >
@@ -441,6 +457,7 @@ export default function ZdraviDobrovolciPage() {
               </div>
               <Link
                 href="#apply-form"
+                onClick={scrollToApply}
                 className="inline-flex items-center gap-2 bg-[#2D8CFF] hover:bg-[#1a6fd4] text-white font-semibold px-6 py-3 rounded-full text-sm transition-all duration-200 shadow hover:shadow-md"
               >
                 Кандидатствай
@@ -525,38 +542,14 @@ export default function ZdraviDobrovolciPage() {
         </div>
       </section>
 
-      {/* ===== QUICK LINKS (КАНДИДАТСТВАНЕ) ===== */}
       <div className="fixed right-0 bottom-1/3 z-50 hidden lg:block">
-        <div className="relative flex flex-col items-end">
-          {/* Dropdown */}
-          {quickLinksOpen && (
-            <div className="absolute right-full bottom-0 mr-3 w-52 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
-              {quickLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setQuickLinksOpen(false)}
-                  className="block px-5 py-3.5 text-sm text-gray-700 hover:bg-[#EBF5FF] hover:text-[#1a56a0] transition-colors border-b border-gray-50 last:border-0 font-medium"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {/* Capsule button */}
-          <button
-            onClick={() => setQuickLinksOpen(!quickLinksOpen)}
-            className="flex items-center gap-2 bg-[#1B4F8A] hover:bg-[#163f72] text-white font-semibold pl-4 pr-3 py-3 rounded-l-full shadow-lg transition-all duration-200"
-          >
-            <span className="text-sm whitespace-nowrap">Кандидатстване</span>
-            <ChevronDownIcon
-              className={`w-4 h-4 transition-transform duration-200 ${
-                quickLinksOpen ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={scrollToApply}
+          className="flex items-center rounded-l-full bg-[#1B4F8A] py-3 pl-4 pr-5 font-semibold text-white shadow-lg transition-colors hover:bg-[#163f72]"
+        >
+          <span className="whitespace-nowrap text-sm">Кандидатствай</span>
+        </button>
       </div>
     </main>
   );
