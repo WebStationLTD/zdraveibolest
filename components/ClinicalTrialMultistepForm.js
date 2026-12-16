@@ -328,6 +328,8 @@ export default function ClinicalTrialMultistepForm({
 
   // При смяна на терапевтична област нулираме избраната болест
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("oblast") || params.get("zabolyavane")) return;
     setValue("current_conditions", "");
   }, [watchedTherapeuticArea, setValue]);
 
@@ -386,8 +388,12 @@ export default function ClinicalTrialMultistepForm({
           setValue("birth_year", parsedData.birth_year || user.birth_year || user.acf_birth_year || "");
           setValue("gender", parsedData.gender || user.gender || user.acf_gender || "");
           setValue("city", parsedData.city || user.city || user.acf_city || "");
-          setValue("therapeutic_area", parsedData.therapeutic_area || user.therapeutic_area || user.acf_therapeutic_area || "");
-          setValue("current_conditions", parsedData.current_conditions || user.current_conditions || user.acf_current_diseases || "");
+          if (!new URLSearchParams(window.location.search).get("oblast")) {
+            setValue("therapeutic_area", parsedData.therapeutic_area || user.therapeutic_area || user.acf_therapeutic_area || "");
+          }
+          if (!new URLSearchParams(window.location.search).get("zabolyavane")) {
+            setValue("current_conditions", parsedData.current_conditions || user.current_conditions || user.acf_current_diseases || "");
+          }
           setValue("current_medications", parsedData.current_medications || user.current_medications || user.acf_current_medications || "");
           setValue("smoking_status", parsedData.smoking_status || user.smoking_status || user.acf_smoking_status || "");
           setValue("additional_info", parsedData.additional_info || user.additional_info || user.acf_additional_health_info || "");
@@ -405,8 +411,12 @@ export default function ClinicalTrialMultistepForm({
       setValue("birth_year", user.birth_year || user.acf_birth_year || "");
       setValue("gender", user.gender || user.acf_gender || "");
       setValue("city", user.city || user.acf_city || "");
-      setValue("therapeutic_area", user.therapeutic_area || user.acf_therapeutic_area || "");
-      setValue("current_conditions", user.current_conditions || user.acf_current_diseases || "");
+      if (!new URLSearchParams(window.location.search).get("oblast")) {
+        setValue("therapeutic_area", user.therapeutic_area || user.acf_therapeutic_area || "");
+      }
+      if (!new URLSearchParams(window.location.search).get("zabolyavane")) {
+        setValue("current_conditions", user.current_conditions || user.acf_current_diseases || "");
+      }
       setValue("current_medications", user.current_medications || user.acf_current_medications || "");
       setValue("smoking_status", user.smoking_status || user.acf_smoking_status || "");
       setValue("additional_info", user.additional_info || user.acf_additional_health_info || "");
@@ -434,6 +444,9 @@ export default function ClinicalTrialMultistepForm({
       delete parsedData.future_trials_consent;
       delete parsedData.website;
       delete parsedData.hp_field;
+      const linkParams = new URLSearchParams(window.location.search);
+      if (linkParams.get("oblast")) delete parsedData.therapeutic_area;
+      if (linkParams.get("zabolyavane")) delete parsedData.current_conditions;
       Object.keys(parsedData).forEach((key) => {
         setValue(key, parsedData[key]);
       });
@@ -446,6 +459,19 @@ export default function ClinicalTrialMultistepForm({
       console.error("Error parsing saved form data:", e);
     }
   }, [isAuthenticated, authLoading, setValue]);
+
+  // От линка „Кандидатствай“ на пилотната страница. След черновата, за да не я затрие.
+  useEffect(() => {
+    if (authLoading) return;
+    const params = new URLSearchParams(window.location.search);
+    const area = params.get("oblast");
+    const disease = params.get("zabolyavane");
+    if (area) setValue("therapeutic_area", area);
+    const diseases = DISEASES_BY_AREA[area || watchedTherapeuticArea] || [];
+    if (disease && diseases.includes(disease)) {
+      setValue("current_conditions", disease);
+    }
+  }, [authLoading, watchedTherapeuticArea, setValue]);
 
   // Save form data to sessionStorage on every change
   useEffect(() => {
