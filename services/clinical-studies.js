@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { isPublicClinicalStudy } from "../lib/clinical-study-routing";
+import { DIABETES_STUDY_SLUG, isPublicClinicalStudy } from "../lib/clinical-study-routing";
 
 const API_URL = (process.env.NEXT_PUBLIC_WORDPRESS_API_URL ||
   "https://zdraveibolest.admin-panels.com/wp-json/wp/v2").replace(/\/$/, "");
@@ -45,7 +45,7 @@ export const getClinicalStudy = cache(async (slug) => {
     status: "publish",
     per_page: "1",
     _embed: "wp:featuredmedia",
-    _fields: MEDIA_FIELDS,
+    _fields: slug === DIABETES_STUDY_SLUG ? `${MEDIA_FIELDS},study_sections` : MEDIA_FIELDS,
   });
   return studies[0] ?? null;
 });

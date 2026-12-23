@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  DIABETES_STUDY_SLUG,
   getClinicalStudyPath,
   isMigratedStudySlug,
   isPublicClinicalStudy,
@@ -67,10 +68,27 @@ test("drafts, private records, and reserved routes cannot enter public discovery
   for (const status of ["draft", "private", "pending", undefined]) {
     assert.equal(isPublicClinicalStudy({ ...volunteer, status }), false);
   }
-  for (const slug of ["diabet-tip-2", "patsienti", "zdravi-dobrovoltsi", "nameri-klinichno-prouchvane"]) {
+  for (const slug of ["patsienti", "zdravi-dobrovoltsi", "nameri-klinichno-prouchvane"]) {
     assert.equal(isPublicClinicalStudy({ ...volunteer, slug }), false);
   }
   assert.equal(isPublicClinicalStudy(null), false);
   assert.equal(isMigratedStudySlug(patient.slug), true);
   assert.equal(isMigratedStudySlug("zaharen-diabet-tip-2"), false);
+});
+
+test("the dedicated diabetes page enters discovery only when its CPT record is published", () => {
+  const study = {
+    ...patient,
+    slug: DIABETES_STUDY_SLUG,
+    title: { rendered: "Иновативен подход при пациенти с диабет тип 2" },
+    acf: { study_audience: "patients", study_recruiting: false, study_therapeutic_areas: [12] },
+  };
+  const endocrinology = { id: 12, name: "Ендокринология" };
+  assert.equal(isPublicClinicalStudy({ ...study, status: "draft" }), false);
+  assert.equal(isPublicClinicalStudy(study), true);
+  const card = getStudyCardFields(study, [endocrinology]);
+  assert.equal(card.href, "/klinichni-prouchvaniya/diabet-tip-2");
+  assert.equal(card.recruiting, false);
+  assert.deepEqual(filterStudyCards([card], { area: "12", audience: "patients", query: "диабет тип 2" }), [card]);
+  assert.deepEqual(filterStudyCards([card], { audience: "volunteers" }), []);
 });
