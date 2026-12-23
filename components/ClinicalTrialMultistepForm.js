@@ -756,12 +756,12 @@ export default function ClinicalTrialMultistepForm({
             >
               Кандидатствай за друго проучване
             </button>
-            <a
+            <Link
               href="/klinichni-prouchvaniya/nameri-klinichno-prouchvane"
               className="px-8 py-3 border-2 border-[#04737d] text-[#04737d] hover:bg-[#04737d] hover:text-white font-medium rounded-lg transition-colors"
             >
               Разгледай проучвания
-            </a>
+            </Link>
           </div>
         </div>
       </div>

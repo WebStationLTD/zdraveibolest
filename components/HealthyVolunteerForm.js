@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
@@ -252,12 +253,12 @@ export default function HealthyVolunteerForm() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a
+            <Link
               href="/klinichni-prouchvaniya/nameri-klinichno-prouchvane"
               className="px-8 py-3 border-2 border-[#2D8CFF] text-[#2D8CFF] hover:bg-[#2D8CFF] hover:text-white font-medium rounded-lg transition-colors"
             >
               Разгледай проучвания
-            </a>
+            </Link>
           </div>
         </div>
       </div>
