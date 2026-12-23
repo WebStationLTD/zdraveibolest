@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCategoryBySlug, getPostsByCategory } from "../../../services/categories";
+import { getCategoryBySlug, getPostsByCategory, getCategoryPostPage } from "../../../services/categories";
 import JsonLd from "../../../components/JsonLd";
 import BlogCategoryGrid from "../../../components/category/BlogCategoryGrid";
 import TherapeuticCategoryLayout from "../../../components/category/TherapeuticCategoryLayout";
@@ -13,7 +13,7 @@ import {
   PODCAST_FEATURED_IMAGE,
 } from "../../../lib/category-routing";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const BLOG_HUB_PER_PAGE = 9;
 
@@ -80,13 +80,13 @@ export default async function KategoriyaPage({ params, searchParams }) {
 
   let posts;
   let totalPages = 1;
+  let safePage = currentPage;
 
   if (isBlogHub) {
-    const allPosts = await getPostsByCategory(category.id, 100);
-    totalPages = Math.max(1, Math.ceil(allPosts.length / BLOG_HUB_PER_PAGE));
-    const safePage = Math.min(currentPage, totalPages);
-    const startIndex = (safePage - 1) * BLOG_HUB_PER_PAGE;
-    posts = allPosts.slice(startIndex, startIndex + BLOG_HUB_PER_PAGE);
+    const result = await getCategoryPostPage(category.id, currentPage, BLOG_HUB_PER_PAGE);
+    posts = result.posts;
+    totalPages = result.totalPages;
+    safePage = result.currentPage;
   } else {
     posts = await getPostsByCategory(category.id);
   }
@@ -102,7 +102,7 @@ export default async function KategoriyaPage({ params, searchParams }) {
       "@type": "ItemList",
       itemListElement: posts.map((post, index) => ({
         "@type": "ListItem",
-        position: (currentPage - 1) * BLOG_HUB_PER_PAGE + index + 1,
+        position: (safePage - 1) * BLOG_HUB_PER_PAGE + index + 1,
         item: {
           "@type": "Article",
           name: post.title.rendered,
@@ -120,7 +120,7 @@ export default async function KategoriyaPage({ params, searchParams }) {
           category={category}
           posts={posts}
           slug={pathSlug}
-          currentPage={Math.min(currentPage, totalPages)}
+          currentPage={safePage}
           totalPages={totalPages}
         />
       ) : (

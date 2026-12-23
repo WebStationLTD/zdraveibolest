@@ -54,11 +54,21 @@ export default function Hero() {
                 className="absolute bottom-0 left-0 w-72 md:w-96 lg:w-[28rem] xl:w-[32rem] h-auto z-10"
                 style={{ transform: "translateX(-20%) translateY(40%)" }}
               />
-              <img
-                src="/hero-woman-bg.png"
-                alt="Усмихната жена"
-                className="hidden lg:block absolute bottom-0 left-0 lg:left-8 xl:left-32 h-[85%] md:h-[90%] lg:h-[95%] w-auto z-30"
-              />
+              <picture>
+                <source
+                  media="(min-width: 1024px)"
+                  type="image/webp"
+                  srcSet="/hero-woman-400.webp 400w, /hero-woman-800.webp 799w"
+                  sizes="360px"
+                />
+                <source media="(min-width: 1024px)" srcSet="/hero-woman-bg.png" />
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                  alt="Усмихната жена"
+                  fetchPriority="high"
+                  className="hidden lg:block absolute bottom-0 left-0 lg:left-8 xl:left-32 h-[85%] md:h-[90%] lg:h-[95%] w-auto z-30"
+                />
+              </picture>
               <img
                 src="/Hero-Element-2.svg"
                 alt=""

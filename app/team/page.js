@@ -4,7 +4,7 @@ import { getMembers } from "../../services/members";
 import { NOINDEX_ROBOTS } from "../../lib/seo";
 import WpBlockStyles from "../../components/WpBlockStyles";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata = {
   title: "Нашият екип – медицински експерти – Здраве и Болест",

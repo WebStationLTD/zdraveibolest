@@ -218,12 +218,16 @@ export default function PatsientiPage() {
             <div className="hidden lg:flex justify-center items-start pt-8">
               <div className="relative">
                 <div className="w-[420px] h-[420px] rounded-full overflow-hidden bg-gradient-to-br from-white/20 to-[#035057] border-4 border-white shadow-2xl">
-                  <img
-                    src="/images/patients-hero.jpg"
-                    alt="Клинични проучвания за пациенти"
-                    className="w-full h-full object-cover"
-                    style={{ objectPosition: "50% 20%" }}
-                  />
+                  <picture className="block h-full w-full">
+                    <source media="(min-width: 1024px)" type="image/webp" srcSet="/images/patients-hero.webp" />
+                    <source media="(min-width: 1024px)" srcSet="/images/patients-hero.jpg" />
+                    <img
+                      src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                      alt="Клинични проучвания за пациенти"
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: "50% 20%" }}
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

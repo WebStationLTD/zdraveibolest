@@ -1,5 +1,6 @@
 import { fetchAPI } from "./api";
 import { cache } from "react";
+import { WP_CACHE_TTL, WP_TAGS } from "../lib/wp-cache";
 
 /**
  * Get all pages
@@ -7,7 +8,7 @@ import { cache } from "react";
  */
 export const getPages = cache(async () => {
   return await fetchAPI("pages", {
-    next: { revalidate: 3600 }, // Обновяване на всеки час
+    next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.pages] },
   });
 });
 
@@ -18,6 +19,6 @@ export const getPages = cache(async () => {
  */
 export const getPageBySlug = cache(async (slug) => {
   return await fetchAPI(`pages?slug=${slug}`, {
-    next: { revalidate: 3600 }, // Обновяване на всеки час
+    next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.pages] },
   });
 });

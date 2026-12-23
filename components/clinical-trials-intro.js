@@ -47,7 +47,7 @@ export default function ClinicalTrialsIntro() {
           <div className="relative">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
               <Image
-                src="/images/patients-care.jpg"
+                src="/images/patients-care.webp"
                 alt="Клинични изпитвания — участие на пациенти и здрави доброволци"
                 fill
                 className="object-cover"

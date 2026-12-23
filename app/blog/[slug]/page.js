@@ -15,8 +15,12 @@ import { getSiteUrl } from "../../../lib/site";
 import { isPaywallEnabled } from "../../../lib/paywall";
 import WpBlockStyles from "../../../components/WpBlockStyles";
 
-// Force dynamic rendering to avoid build timeout
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+// Generate article pages on demand, avoiding a full WordPress crawl during deployment.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

@@ -1,9 +1,7 @@
-import { headers } from "next/headers";
 import NavigationWrapper from "../components/nav-wrapper";
 import CookieConsentBanner from "../components/cookieConsentBanner";
 import Footer from "../components/footer";
 import JsonLd from "../components/JsonLd";
-import ImagePreloader from "../components/ImagePreloader";
 import { CriticalCSS } from "./critical-css";
 import BackToTop from "../components/BackToTop";
 import CallButton from "../components/CallButton";
@@ -13,6 +11,7 @@ import { ConsentProvider } from "../contexts/ConsentContext";
 import "../styles/globals.css";
 import { Lora } from "next/font/google";
 import { getGlobalStructuredData } from "../lib/schema";
+import { getSiteUrl } from "../lib/site";
 
 const lora = Lora({
   subsets: ["latin", "cyrillic"],
@@ -24,12 +23,9 @@ const lora = Lora({
   adjustFontFallback: true,
 });
 
-export async function generateMetadata() {
-  const host = (await headers()).get("host"); // Get the current domain
-  const protocol = host?.includes("localhost") ? "http" : "https"; // Adjust for local dev
-
+export function generateMetadata() {
   return {
-    metadataBase: new URL(`${protocol}://${host}`),
+    metadataBase: new URL(getSiteUrl()),
     title: {
       template: "%s",
       default: "Здраве и Болест – информация за заболявания на разбираем език",
@@ -87,14 +83,6 @@ export default function RootLayout({ children }) {
           href="https://zdraveibolest.admin-panels.com"
         />
 
-        {/* Директно използване на preload тагове с правилния синтаксис */}
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-woman-bg.png"
-          type="image/png"
-        />
-
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <JsonLd id="structured-data" data={getGlobalStructuredData()} />
       </head>
@@ -104,7 +92,6 @@ export default function RootLayout({ children }) {
             <NextTopLoader showSpinner={false} color="#129160" />
             <BackToTop />
             <CallButton />
-            <ImagePreloader />
             <NavigationWrapper />
             <main>{children}</main>
             <CookieConsentBanner />

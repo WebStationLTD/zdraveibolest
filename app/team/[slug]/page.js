@@ -4,7 +4,11 @@ import Image from "next/image";
 import { NOINDEX_ROBOTS } from "../../../lib/seo";
 import WpBlockStyles from "../../../components/WpBlockStyles";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

@@ -9,8 +9,7 @@ import ContactMap from "../../components/ContactMap";
 import Link from "next/link";
 import { pageUrls } from "../../lib/seo";
 
-// Force dynamic rendering to avoid build timeout
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export async function generateMetadata() {
   return {

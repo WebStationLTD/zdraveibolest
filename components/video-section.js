@@ -63,8 +63,8 @@ export default function VideoSection() {
                 ref={videoRef}
                 className="w-full h-full object-cover"
                 controls={playing}
-                preload="metadata"
-                src="/zdraveibolest-video.mp4#t=0.001"
+                preload="none"
+                src="/zdraveibolest-video.mp4"
                 onPause={() => {}}
               />
 

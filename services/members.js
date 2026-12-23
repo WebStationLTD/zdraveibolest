@@ -1,5 +1,6 @@
 import { fetchAPI } from "./api";
 import { cache } from "react";
+import { WP_CACHE_TTL, WP_TAGS, memberCacheTag } from "../lib/wp-cache";
 
 /**
  * Get all members
@@ -10,7 +11,7 @@ export const getMembers = cache(async () => {
     const fetchedMembers = await fetchAPI(
       "members?_fields=id,acf,slug&acf_format=standard",
       {
-        next: { revalidate: 3600 },
+        next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.members, WP_TAGS.assets] },
       }
     );
 
@@ -56,7 +57,7 @@ export const getMemberInfo = cache(async (slug) => {
     const data = await fetchAPI(
       `members?slug=${slug}&_fields=acf&acf_format=standard`,
       {
-        next: { revalidate: 3600 },
+        next: { revalidate: WP_CACHE_TTL, tags: [memberCacheTag(slug), WP_TAGS.assets] },
       }
     );
 

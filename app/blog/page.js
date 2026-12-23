@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WP_CACHE_TTL, WP_TAGS } from "../../lib/wp-cache";
 import { getPostCardExcerpt } from "../../lib/excerpt";
 import {
   getBlogAliasCanonicalPath,
   parsePageParam,
 } from "../../lib/category-routing";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateMetadata({ searchParams }) {
   const currentPage = parsePageParam((await searchParams)?.page);
@@ -35,9 +36,9 @@ export default async function Blog({ searchParams }) {
   const perPage = 9;
 
   const response = await fetch(
-    `https://zdraveibolest.admin-panels.com/wp-json/wp/v2/posts?page=${currentPage}&per_page=${perPage}&categories=19&_fields=id,yoast_head_json,date,slug,title,content`,
+    `https://zdraveibolest.admin-panels.com/wp-json/wp/v2/posts?page=${currentPage}&per_page=${perPage}&categories=19&_fields=id,yoast_head_json.description,yoast_head_json.og_image,date,slug,title,content.rendered,excerpt`,
     {
-      next: { revalidate: 120 },
+      next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.posts, WP_TAGS.assets] },
     }
   );
 

@@ -474,11 +474,16 @@ export default function ZdraviDobrovolciPage() {
                   ))}
                 </div>
                 <div className="w-[340px] h-[340px] rounded-full overflow-hidden border-4 border-white shadow-2xl">
-                  <img
-                    src="/images/doctor-safety.png"
-                    alt="Медицински специалист"
-                    className="w-full h-full object-cover"
-                  />
+                  <picture className="block h-full w-full">
+                    <source media="(min-width: 1024px)" type="image/webp" srcSet="/images/doctor-safety.webp" />
+                    <source media="(min-width: 1024px)" srcSet="/images/doctor-safety.png" />
+                    <img
+                      src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                      alt="Медицински специалист"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { WP_CACHE_TTL, WP_TAGS } from "../lib/wp-cache";
+
 const API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://zdraveibolest.admin-panels.com/wp-json/wp/v2";
 
 /**
@@ -9,7 +11,7 @@ export async function getAllTags() {
     const response = await fetch(
       `${API_URL}/tags?per_page=100&orderby=name&order=asc&hide_empty=true`,
       {
-        next: { revalidate: 60 },
+        next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.tags] },
       }
     );
 
@@ -44,7 +46,7 @@ export async function getFilteredPosts(categorySlug, tagIds = [], searchQuery = 
     const categoryResponse = await fetch(
       `${API_URL}/categories?slug=${categorySlug}`,
       {
-        next: { revalidate: 60 },
+        next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.categories] },
       }
     );
 
@@ -101,7 +103,7 @@ export async function getTagsByCategory(categorySlug) {
     const categoryResponse = await fetch(
       `${API_URL}/categories?slug=${categorySlug}`,
       {
-        next: { revalidate: 60 },
+        next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.categories] },
       }
     );
 
@@ -120,7 +122,7 @@ export async function getTagsByCategory(categorySlug) {
     const postsResponse = await fetch(
       `${API_URL}/posts?categories=${categoryId}&per_page=100&_embed`,
       {
-        next: { revalidate: 60 },
+        next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.posts, WP_TAGS.tags] },
       }
     );
 

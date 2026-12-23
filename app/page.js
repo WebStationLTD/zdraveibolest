@@ -13,8 +13,8 @@ import { WebVitals } from "./web-vitals";
 import JsonLd from "../components/JsonLd";
 import { getHomeWebPageSchema } from "../lib/schema";
 
-// Force dynamic rendering to avoid build timeout
-export const dynamic = "force-dynamic";
+// Public content is refreshed by ISR; account state is loaded in the browser.
+export const revalidate = 3600;
 
 // Добавяне на метаданни за главната страница
 export const metadata = {

@@ -1,5 +1,6 @@
 import { fetchAPI } from "./api";
 import { cache } from "react";
+import { WP_CACHE_TTL, WP_TAGS } from "../lib/wp-cache";
 
 /**
  * Get all services
@@ -9,7 +10,7 @@ export const getServices = cache(async () => {
   return await fetchAPI(
     "services?_fields=id,slug,yoast_head_json,date,title,content&per_page=100&orderby=date&order=desc",
     {
-      next: { revalidate: 60 },
+      next: { revalidate: WP_CACHE_TTL, tags: [WP_TAGS.services] },
     }
   );
 });
