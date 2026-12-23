@@ -255,7 +255,7 @@ export default function HealthyVolunteerForm() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/klinichni-prouchvaniya/nameri-klinichno-prouchvane"
-              className="px-8 py-3 border-2 border-[#2D8CFF] text-[#2D8CFF] hover:bg-[#2D8CFF] hover:text-white font-medium rounded-lg transition-colors"
+              className="px-8 py-3 border-2 border-[#1a6fd4] text-[#1558ac] hover:bg-[#1a6fd4] hover:text-white font-medium rounded-lg transition-colors"
             >
               Разгледай проучвания
             </Link>
@@ -303,14 +303,14 @@ export default function HealthyVolunteerForm() {
         <div className="flex justify-around mt-4 max-w-2xl mx-auto">
           <div
             className={`flex flex-col items-center ${
-              currentStep >= 1 ? "text-[#2D8CFF]" : "text-gray-400"
+              currentStep >= 1 ? "text-[#1558ac]" : "text-gray-600"
             }`}
           >
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 ${
                 currentStep >= 1
-                  ? "bg-[#2D8CFF] text-white"
-                  : "bg-gray-200 text-gray-400"
+                  ? "bg-[#1a6fd4] text-white"
+                  : "bg-gray-200 text-gray-600"
               }`}
             >
               1
@@ -319,14 +319,14 @@ export default function HealthyVolunteerForm() {
           </div>
           <div
             className={`flex flex-col items-center ${
-              currentStep >= 2 ? "text-[#2D8CFF]" : "text-gray-400"
+              currentStep >= 2 ? "text-[#1558ac]" : "text-gray-600"
             }`}
           >
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 ${
                 currentStep >= 2
-                  ? "bg-[#2D8CFF] text-white"
-                  : "bg-gray-200 text-gray-400"
+                  ? "bg-[#1a6fd4] text-white"
+                  : "bg-gray-200 text-gray-600"
               }`}
             >
               2
@@ -335,14 +335,14 @@ export default function HealthyVolunteerForm() {
           </div>
           <div
             className={`flex flex-col items-center ${
-              currentStep >= 3 ? "text-[#2D8CFF]" : "text-gray-400"
+              currentStep >= 3 ? "text-[#1558ac]" : "text-gray-600"
             }`}
           >
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 ${
                 currentStep >= 3
-                  ? "bg-[#2D8CFF] text-white"
-                  : "bg-gray-200 text-gray-400"
+                  ? "bg-[#1a6fd4] text-white"
+                  : "bg-gray-200 text-gray-600"
               }`}
             >
               3
@@ -887,7 +887,7 @@ export default function HealthyVolunteerForm() {
             <button
               type="button"
               onClick={handleNext}
-              className="px-8 py-3 bg-[#2D8CFF] hover:bg-[#1a6fd4] text-white font-medium rounded-lg transition-colors"
+              className="px-8 py-3 bg-[#1a6fd4] hover:bg-[#1558ac] text-white font-medium rounded-lg transition-colors"
             >
               Напред
             </button>

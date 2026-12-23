@@ -43,7 +43,7 @@ export default function ClinicalTrialsPage() {
               <div className="flex flex-wrap gap-4">
               <Link
                 href="/klinichni-prouchvaniya/nameri-klinichno-prouchvane"
-                className="px-8 py-4 bg-[#fd9300] text-white font-semibold hover:bg-[#e48400] transition-colors rounded-lg"
+                className="px-8 py-4 bg-[#fd9300] text-[#202020] font-semibold hover:bg-[#e48400] transition-colors rounded-lg"
               >
                 ОТКРИЙ ПРОУЧВАНИЯ
               </Link>
@@ -154,7 +154,7 @@ export default function ClinicalTrialsPage() {
               </p>
               <Link
                 href="/klinichni-prouchvaniya/nameri-klinichno-prouchvane"
-                className="inline-block px-8 py-4 bg-[#fd9300] text-white font-semibold hover:bg-[#e48400] transition-colors rounded-lg"
+                className="inline-block px-8 py-4 bg-[#fd9300] text-[#202020] font-semibold hover:bg-[#e48400] transition-colors rounded-lg"
               >
                 НАМЕРИ КЛИНИЧНО ПРОУЧВАНЕ
               </Link>
@@ -173,7 +173,7 @@ export default function ClinicalTrialsPage() {
                     />
                   </div>
                   <div className="md:col-span-2 p-6 flex flex-col justify-center">
-                    <span className="text-sm font-semibold text-[#238C96] mb-3">
+                    <span className="text-sm font-semibold text-[#187a84] mb-3">
                       Кардиология
                     </span>
                     <h3 className="text-2xl font-bold text-gray-900 mb-3">
@@ -184,7 +184,7 @@ export default function ClinicalTrialsPage() {
                     </p>
                     <Link
                       href="#"
-                      className="text-[#fd9300] font-semibold flex items-center gap-2 hover:gap-4 transition-all"
+                      className="text-[#875100] font-semibold flex items-center gap-2 hover:gap-4 transition-all"
                     >
                       ВИЖТЕ ДЕТАЙЛИ
                       <svg
@@ -217,7 +217,7 @@ export default function ClinicalTrialsPage() {
                     />
                   </div>
                   <div className="md:col-span-2 p-6 flex flex-col justify-center">
-                    <span className="text-sm font-semibold text-[#238C96] mb-3">
+                    <span className="text-sm font-semibold text-[#187a84] mb-3">
                       Онкология
                     </span>
                     <h3 className="text-2xl font-bold text-gray-900 mb-3">
@@ -228,7 +228,7 @@ export default function ClinicalTrialsPage() {
                     </p>
                     <Link
                       href="#"
-                      className="text-[#fd9300] font-semibold flex items-center gap-2 hover:gap-4 transition-all"
+                      className="text-[#875100] font-semibold flex items-center gap-2 hover:gap-4 transition-all"
                     >
                       ВИЖТЕ ДЕТАЙЛИ
                       <svg

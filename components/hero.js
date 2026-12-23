@@ -34,7 +34,7 @@ export default function Hero() {
                 <div className="flex flex-wrap gap-3">
                   <button
                     onClick={() => setVideoOpen(true)}
-                    className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-white text-base font-medium rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+                    className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] text-base font-medium rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M8 5v14l11-7z" />

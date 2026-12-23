@@ -16,7 +16,7 @@ export default function StickyRegistrationBox() {
 
   return (
     <div className="sticky top-24 w-full">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-[#4d8494] px-6 py-10 text-center text-white shadow-xl">
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-[#366b7b] px-6 py-10 text-center text-white shadow-xl">
         <div
           className="pointer-events-none absolute -left-20 -top-24 h-52 w-52 rounded-full border-[22px] border-white/10"
           aria-hidden="true"
@@ -31,7 +31,7 @@ export default function StickyRegistrationBox() {
             Интересуваш се от участие в клинично изпитване?
           </h3>
 
-          <p className="text-[15px] leading-relaxed text-white/95 mb-7">
+          <p className="text-[15px] leading-relaxed text-white mb-7">
             Заяви интерес чрез кратката контактна форма. Ще се свържем с теб,
             за да обсъдим възможностите за участие.
           </p>
@@ -43,7 +43,7 @@ export default function StickyRegistrationBox() {
             Заяви интерес
           </Link>
 
-          <p className="mt-8 text-xs leading-relaxed text-white/80">
+          <p className="mt-8 text-xs leading-relaxed text-white">
             Запитването не те задължава да участваш и не гарантира включване.
             Възможността за участие се преценява от изследователския екип
             според изискванията на конкретното изпитване.

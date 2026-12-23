@@ -201,7 +201,7 @@ export default function PatsientiPage() {
                 <Link
                   href="#apply-form"
                   onClick={scrollToApply}
-                  className="inline-flex items-center gap-2 bg-[#fd9300] hover:bg-[#e48400] text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  className="inline-flex items-center gap-2 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                 >
                   Кандидатствай сега
                 </Link>
@@ -385,7 +385,7 @@ export default function PatsientiPage() {
                 <Link
                   href="#apply-form"
                   onClick={scrollToApply}
-                  className="inline-flex items-center gap-2 bg-[#fd9300] hover:bg-[#e48400] text-white font-semibold px-6 py-3 rounded-full transition-all"
+                  className="inline-flex items-center gap-2 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] font-semibold px-6 py-3 rounded-full transition-all"
                 >
                   Кандидатствай сега
                 </Link>

@@ -526,7 +526,7 @@ export default function OurMissionPage() {
             </p>
             <Link
               href="/register"
-              className="inline-block px-10 py-4 bg-[#fd9300] hover:bg-[#e48400] text-white text-base md:text-lg font-medium rounded-lg transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105"
+              className="inline-block px-10 py-4 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] text-base md:text-lg font-medium rounded-lg transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105"
             >
               Регистрация
             </Link>

@@ -35,10 +35,10 @@ export default function ActiveFilters({
           <button
             type="button"
             onClick={onClearAudience}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium text-white transition-colors group ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors group ${
               audience === "volunteers"
-                ? "bg-[#fd9300] hover:bg-[#e48400]"
-                : "bg-[#04737d] hover:bg-[#035057]"
+                ? "bg-[#fd9300] text-[#202020] hover:bg-[#e48400]"
+                : "bg-[#04737d] text-white hover:bg-[#035057]"
             }`}
           >
             <span>{audienceLabel}</span>

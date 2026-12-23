@@ -19,7 +19,7 @@ export default function MobileFiltersButton({ children, selectedCount }) {
         <AdjustmentsHorizontalIcon className="w-5 h-5" />
         Филтри
         {selectedCount > 0 && (
-          <span className="bg-[#fd9300] text-white text-xs font-bold px-2 py-1 rounded-full">
+          <span className="bg-[#fd9300] text-[#202020] text-xs font-bold px-2 py-1 rounded-full">
             {selectedCount}
           </span>
         )}

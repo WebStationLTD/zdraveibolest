@@ -159,10 +159,10 @@ export default function FAQPage() {
                         className="flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#fd9300] to-[#e48400] rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
                       >
                         <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                          <EnvelopeIcon className="h-8 w-8 text-white" />
+                          <EnvelopeIcon className="h-8 w-8 text-[#202020]" />
                         </div>
-                        <p className="text-white/80 text-sm mb-2 font-medium">Пишете ни</p>
-                        <p className="text-white text-base font-bold break-all text-center">{email}</p>
+                        <p className="text-[#202020] text-sm mb-2 font-medium">Пишете ни</p>
+                        <p className="text-[#202020] text-base font-bold break-all text-center">{email}</p>
                       </a>
                     ))}
 
@@ -173,10 +173,10 @@ export default function FAQPage() {
                         className="flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#fd9300] to-[#e48400] rounded-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group"
                       >
                         <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                          <EnvelopeIcon className="h-8 w-8 text-white" />
+                          <EnvelopeIcon className="h-8 w-8 text-[#202020]" />
                         </div>
-                        <p className="text-white/80 text-sm mb-2 font-medium">Пишете ни</p>
-                        <p className="text-white text-base font-bold">—</p>
+                        <p className="text-[#202020] text-sm mb-2 font-medium">Пишете ни</p>
+                        <p className="text-[#202020] text-base font-bold">—</p>
                       </a>
                     )}
                   </div>

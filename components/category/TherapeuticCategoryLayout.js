@@ -119,7 +119,7 @@ export default function TherapeuticCategoryLayout({ category, posts, slug }) {
                     className={`${imageOnLeft ? "lg:order-2" : "lg:order-1"} flex items-center px-6 py-12 md:px-12 lg:px-16 xl:px-20`}
                   >
                     <div className="group block w-full">
-                      <p className="text-xs md:text-sm font-medium tracking-wider text-[#fd9300] mb-3 uppercase">
+                      <p className="text-xs md:text-sm font-medium tracking-wider text-[#875100] mb-3 uppercase">
                         {category.name}
                       </p>
                       <Link href={`/blog/${post.slug}`}>

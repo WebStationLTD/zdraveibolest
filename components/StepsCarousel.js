@@ -269,7 +269,7 @@ export default function StepsCarousel() {
               }}
             >
               {/* Step Number Badge - ОРАНЖЕВО с наклон */}
-              <div className="absolute -top-4 -right-4 bg-[#fd9300] text-white w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg rotate-12 group-hover:rotate-0 transition-transform duration-300">
+              <div className="absolute -top-4 -right-4 bg-[#fd9300] text-[#202020] w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-xl shadow-lg rotate-12 group-hover:rotate-0 transition-transform duration-300">
                 {step.number}
               </div>
 

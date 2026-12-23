@@ -40,7 +40,7 @@ export default function Footer() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-white hover:text-[#fd9300] transition-colors duration-200 text-sm md:text-base"
+                className="text-white hover:text-[#ffb44d] transition-colors duration-200 text-sm md:text-base"
               >
                 {item.name}
               </Link>
@@ -84,43 +84,43 @@ export default function Footer() {
           <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             <Link
               href="/privacy-policy"
-              className="text-white/85 transition-colors hover:text-[#fd9300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="text-white/85 transition-colors hover:text-[#ffb44d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Политика за поверителност
             </Link>
             <Link
               href="/cookie-policy"
-              className="text-white/85 transition-colors hover:text-[#fd9300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="text-white/85 transition-colors hover:text-[#ffb44d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Политика за бисквитки
             </Link>
             <Link
               href="/usloviya-za-polzvane"
-              className="text-white/85 transition-colors hover:text-[#fd9300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="text-white/85 transition-colors hover:text-[#ffb44d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Условия за ползване
             </Link>
             <button
               type="button"
               onClick={openSettings}
-              className="cursor-pointer text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#fd9300] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="cursor-pointer text-white/85 underline decoration-white/40 underline-offset-4 transition-colors hover:text-[#ffb44d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Настройки за бисквитки
             </button>
           </div>
 
-          <div className="mt-6 border-t border-white/10 pt-4 text-[11px] leading-4 text-white/55">
+          <div className="mt-6 border-t border-white/10 pt-4 text-[11px] leading-4 text-white/75">
             <div className="grid gap-x-10 gap-y-2 md:grid-cols-2">
               <p>
                 Администратор на сайта: „Диагностично-консултативен център
                 Конвекс“ ООД, ЕИК: 203882434. Седалище и адрес на управление:
                 гр. София, п.к. 1000, район Триадица, ул. „Три уши“ № 6, ет. 2,
                 ап. 2. Телефон:{" "}
-                <a href="tel:+35929051970" className="hover:text-[#fd9300]">
+                <a href="tel:+35929051970" className="hover:text-[#ffb44d]">
                   +359 2 905 1970
                 </a>
                 . Имейл:{" "}
-                <a href="mailto:info@convex.bg" className="hover:text-[#fd9300]">
+                <a href="mailto:info@convex.bg" className="hover:text-[#ffb44d]">
                   info@convex.bg
                 </a>
                 .

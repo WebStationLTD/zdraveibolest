@@ -54,7 +54,7 @@ export default function ContactMap({ address, phone, emails = [], lat, lng }) {
       <div className="absolute bottom-6 left-6 z-10 max-w-sm">
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           {/* Card header */}
-          <div className="bg-gradient-to-r from-[#04737d] to-[#238C96] px-5 py-4">
+          <div className="bg-gradient-to-r from-[#04737d] to-[#187a84] px-5 py-4">
             <div className="flex items-center gap-2">
               <MapPinIcon className="h-5 w-5 flex-shrink-0 text-white" />
               <h3 className="text-white font-semibold text-base">Нашето местоположение</h3>

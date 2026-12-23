@@ -300,7 +300,7 @@ export default function ZdraviDobrovolciPage() {
                 <Link
                   href="#apply-form"
                   onClick={scrollToApply}
-                  className="inline-flex items-center gap-2 bg-[#2D8CFF] hover:bg-[#1a6fd4] text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+                  className="inline-flex items-center gap-2 bg-[#1a6fd4] hover:bg-[#1558ac] text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
                 >
                   Кандидатствай
                 </Link>
@@ -356,7 +356,7 @@ export default function ZdraviDobrovolciPage() {
                   <step.icon className="w-8 h-8 text-[#2D8CFF]" strokeWidth={1.5} />
                 </div>
                 {/* Step label */}
-                <p className="text-xs text-[#2D8CFF] font-semibold mb-2 uppercase tracking-widest">
+                <p className="text-xs text-[#1558ac] font-semibold mb-2 uppercase tracking-widest">
                   Стъпка {step.number}
                 </p>
                 {/* Title */}
@@ -379,7 +379,7 @@ export default function ZdraviDobrovolciPage() {
                   </ul>
                 )}
                 {step.extra && (
-                  <p className="text-sm text-gray-500 leading-relaxed mt-auto pt-4 border-t border-blue-100/70 italic">
+                  <p className="text-sm text-gray-600 leading-relaxed mt-auto pt-4 border-t border-blue-100/70 italic">
                     {step.extra}
                   </p>
                 )}
@@ -415,7 +415,7 @@ export default function ZdraviDobrovolciPage() {
             {/* Next button only */}
             <button
               onClick={scrollSteps}
-              className="w-12 h-12 rounded-full bg-[#2D8CFF] text-white hover:bg-[#1a6fd4] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-lg"
+              className="w-12 h-12 rounded-full bg-[#1a6fd4] text-white hover:bg-[#1558ac] flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-lg"
               aria-label="Следваща стъпка"
             >
               <ChevronRightIcon className="w-5 h-5" />
@@ -457,7 +457,7 @@ export default function ZdraviDobrovolciPage() {
               <Link
                 href="#apply-form"
                 onClick={scrollToApply}
-                className="inline-flex items-center gap-2 bg-[#2D8CFF] hover:bg-[#1a6fd4] text-white font-semibold px-6 py-3 rounded-full text-sm transition-all duration-200 shadow hover:shadow-md"
+                className="inline-flex items-center gap-2 bg-[#1a6fd4] hover:bg-[#1558ac] text-white font-semibold px-6 py-3 rounded-full text-sm transition-all duration-200 shadow hover:shadow-md"
               >
                 Кандидатствай
                 <span className="text-base">›</span>

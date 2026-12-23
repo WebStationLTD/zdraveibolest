@@ -651,7 +651,7 @@ export default function Navigation({ therapeuticAreas = [] }) {
               {!loading && isAuthenticated && !isClinicalTrialsSection && (
                 <Link
                   href="/klinichni-prouchvaniya"
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-semibold text-white bg-gradient-to-r from-[#238C96] to-[#04737d] hover:from-[#04737d] hover:to-[#035057] rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 text-sm font-semibold text-white bg-gradient-to-r from-[#187a84] to-[#04737d] hover:from-[#04737d] hover:to-[#035057] rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
                   title="Клинични проучвания"
                 >
                   <BeakerIcon className="h-4 w-4 flex-shrink-0" />

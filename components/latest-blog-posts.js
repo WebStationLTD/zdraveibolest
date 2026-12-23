@@ -157,7 +157,7 @@ export default async function LatestBlogPosts() {
         <div className="text-center">
           <Link
             href="/blog"
-            className="inline-block px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-white text-base font-medium rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+            className="inline-block px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] text-base font-medium rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
           >
             Вижте всички
           </Link>

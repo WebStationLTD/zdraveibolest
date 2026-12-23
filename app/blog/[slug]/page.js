@@ -119,7 +119,7 @@ export default async function PostPage({ params }) {
                   dangerouslySetInnerHTML={{ __html: post[0].title.rendered }}
                 />
                 {!(Array.isArray(post[0].categories) && post[0].categories.includes(21)) && (
-                <div className="mt-6 flex items-center justify-center gap-4 text-white/80">
+                <div className="mt-6 flex items-center justify-center gap-4 text-white/95">
                   <time dateTime={new Date(post[0].date).toISOString()}>
                     {new Date(post[0].date).toLocaleDateString('bg-BG', {
                       year: 'numeric',

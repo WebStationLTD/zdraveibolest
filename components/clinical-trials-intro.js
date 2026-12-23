@@ -31,7 +31,7 @@ export default function ClinicalTrialsIntro() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/klinichni-prouchvaniya/zdravi-dobrovoltsi"
-                className="inline-flex items-center justify-center px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-white text-base font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
+                className="inline-flex items-center justify-center px-8 py-3.5 bg-[#fd9300] hover:bg-[#e48400] text-[#202020] text-base font-semibold rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl"
               >
                 Здрав Доброволец
               </Link>

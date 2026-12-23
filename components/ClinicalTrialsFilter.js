@@ -66,7 +66,7 @@ export default function ClinicalTrialsFilter({
           className={`w-full rounded-lg px-4 py-3 text-sm font-semibold text-white transition-colors ${
             audience === "patients"
               ? "bg-[#04737d] ring-2 ring-[#04737d] ring-offset-2"
-              : "bg-[#04737d]/80 hover:bg-[#04737d]"
+              : "bg-[#04737d] hover:bg-[#035057]"
           }`}
         >
           Пациенти
@@ -77,7 +77,7 @@ export default function ClinicalTrialsFilter({
             onAudienceChange(audience === "volunteers" ? null : "volunteers")
           }
           aria-pressed={audience === "volunteers"}
-          className={`w-full rounded-lg px-4 py-3 text-sm font-semibold text-white transition-colors ${
+          className={`w-full rounded-lg px-4 py-3 text-sm font-semibold text-[#202020] transition-colors ${
             audience === "volunteers"
               ? "bg-[#fd9300] ring-2 ring-[#fd9300] ring-offset-2"
               : "bg-[#fd9300]/80 hover:bg-[#fd9300]"
