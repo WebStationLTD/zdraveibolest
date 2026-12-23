@@ -39,10 +39,11 @@ export default async function ClinicalStudyPage({ params }) {
   const audience = getStudyAudience(study);
   const isPatientStudy = audience === "patients";
   const isVolunteerStudy = audience === "volunteers";
+  const usesPopupContent = isPatientStudy && study.slug === "klinichno-izpitvane-na-nov-lekarstven";
   const title = cleanPostExcerpt(study.title?.rendered, 300) || "Клинично проучване";
-  const content = study.content?.rendered || "";
+  const content = usesPopupContent ? "" : study.content?.rendered || "";
   const image = getStudyImage(study);
-  const therapeuticAreas = isPaywallEnabled() ? await getServices() : [];
+  const therapeuticAreas = !usesPopupContent && isPaywallEnabled() ? await getServices() : [];
   const url = `${getSiteUrl()}${getClinicalStudyPath(study.slug)}`;
   const faq = extractYoastFaq(content);
 
@@ -76,13 +77,16 @@ export default async function ClinicalStudyPage({ params }) {
       <div className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className={isPatientStudy ? "grid grid-cols-1 lg:grid-cols-12 gap-8" : "flex justify-center"}>
-            <article className={isPatientStudy ? "lg:col-span-8" : "max-w-4xl w-full"}>
+            <article className={`min-w-0 [overflow-wrap:anywhere] ${isPatientStudy ? "lg:col-span-8" : "max-w-4xl w-full"}`}>
               {image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={image} alt={title} className="w-full h-auto mb-10 rounded-2xl shadow-lg" />
               )}
-              {isPatientStudy && study.slug === "klinichno-izpitvane-na-nov-lekarstven" && <HerpesTrialInvite />}
-              <BlogPostContent content={content} therapeuticAreas={therapeuticAreas} tags={isVolunteerStudy ? [27] : []} />
+              {usesPopupContent ? (
+                <HerpesTrialInvite />
+              ) : (
+                <BlogPostContent content={content} therapeuticAreas={therapeuticAreas} tags={isVolunteerStudy ? [27] : []} />
+              )}
             </article>
             {isPatientStudy && (
               <aside className="lg:col-span-4">

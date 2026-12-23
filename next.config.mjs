@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.ZIB_VERIFY_DIST ? { distDir: process.env.ZIB_VERIFY_DIST } : {}),
   compress: true,
   
   // Image optimization settings
