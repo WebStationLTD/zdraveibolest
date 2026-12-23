@@ -36,14 +36,6 @@ const BULGARIAN_CITIES = [
 ].sort((a, b) => a.localeCompare(b, "bg"));
 
 // Smoking status options
-const SMOKING_OPTIONS = [
-  { value: "", label: "Изберете" },
-  { value: "never", label: "Никога не съм пушил/а" },
-  { value: "former", label: "Бивш пушач" },
-  { value: "current", label: "Пуша в момента" },
-  { value: "occasional", label: "Пуша рядко/социално" },
-];
-
 // Gender options
 const GENDER_OPTIONS = [
   { value: "", label: "Изберете" },
@@ -476,29 +468,6 @@ export default function ClinicalTrialForm() {
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#04737d] focus:border-transparent transition-all bg-white"
             placeholder="Напр. метформин, лизиноприл..."
           />
-        </div>
-
-        {/* Smoking Status */}
-        <div>
-          <label
-            htmlFor="smoking_status"
-            className="block text-sm font-medium text-gray-700 mb-1.5"
-          >
-            Пушене
-          </label>
-          <select
-            id="smoking_status"
-            name="smoking_status"
-            value={formData.smoking_status}
-            onChange={handleChange}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#04737d] focus:border-transparent transition-all bg-white appearance-none cursor-pointer"
-          >
-            {SMOKING_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
         </div>
 
         {/* Additional Info */}

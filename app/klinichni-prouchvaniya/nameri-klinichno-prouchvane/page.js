@@ -1,8 +1,11 @@
 import JsonLd from "../../../components/JsonLd";
 import ClinicalTrialsPageClient from "../../../components/ClinicalTrialsPageClient";
 import YoutubePosterPlayer from "../../../components/YoutubePosterPlayer";
-import { getTagsByCategory, getFilteredPosts } from "../../../services/tags";
+import { getCategoriesForNav } from "../../../services/categories";
+import { getClinicalStudies } from "../../../services/clinical-studies";
 import { withPageUrls } from "../../../lib/seo";
+import { getSiteUrl } from "../../../lib/site";
+import { getStudyCardFields } from "../../../lib/study-card";
 
 export const metadata = withPageUrls(
   "/klinichni-prouchvaniya/nameri-klinichno-prouchvane",
@@ -26,19 +29,15 @@ export const metadata = withPageUrls(
 export const dynamic = 'force-dynamic';
 
 export default async function FindClinicalTrialsPage() {
-  const CATEGORY_SLUG = "klinichni-prouchvaniya";
-
-  let initialTags = [];
-  let initialPosts = [];
-
-  try {
-    [initialTags, initialPosts] = await Promise.all([
-      getTagsByCategory(CATEGORY_SLUG),
-      getFilteredPosts(CATEGORY_SLUG, [], "", 100),
-    ]);
-  } catch (error) {
-    console.error("Error loading initial data:", error);
-  }
+  const [therapeuticAreas, result] = await Promise.all([
+    getCategoriesForNav(),
+    getClinicalStudies().catch((error) => {
+      console.error("Error loading clinical studies:", error);
+      return null;
+    }),
+  ]);
+  const studies = (result ?? []).map((study) => getStudyCardFields(study, therapeuticAreas));
+  const siteUrl = getSiteUrl();
 
   // Structured data for SEO
   const structuredData = {
@@ -46,16 +45,16 @@ export default async function FindClinicalTrialsPage() {
     "@type": "CollectionPage",
     "name": "Намери клинично проучване",
     "description": "Разгледайте всички налични клинични проучвания и изпитвания",
-    "url": "https://zdraveibolest.bg/klinichni-prouchvaniya/nameri-klinichno-prouchvane",
+    "url": `${siteUrl}/klinichni-prouchvaniya/nameri-klinichno-prouchvane`,
     "mainEntity": {
       "@type": "ItemList",
-      "itemListElement": initialPosts.slice(0, 10).map((post, index) => ({
+      "itemListElement": studies.slice(0, 10).map((study, index) => ({
         "@type": "ListItem",
         "position": index + 1,
         "item": {
-          "@type": "Article",
-          "name": post.title?.rendered || "",
-          "url": `https://zdraveibolest.bg/blog/${post.slug}`,
+          "@type": "WebPage",
+          "name": study.title,
+          "url": `${siteUrl}${study.href}`,
         }
       }))
     }
@@ -88,13 +87,13 @@ export default async function FindClinicalTrialsPage() {
               <div>
                 <p className="text-sm font-bold text-white/90 mb-4 uppercase tracking-widest flex items-center gap-2">
                   <span className="w-8 h-0.5 bg-white/70"></span>
-                  РЕСУРСИ И СТАТИИ
+                  Иновативна терапия
                 </p>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  Здравна информация
+                  Намери клинично проучване за теб
                 </h1>
-                <p className="text-lg md:text-xl text-white/95 leading-relaxed max-w-2xl">
-                  Вземайте информирани решения за вашето здраве с нашите здравно-образователни статии, ръководства и ресурси.
+                <p className="max-w-2xl text-left text-lg leading-relaxed text-white/95 md:text-xl">
+                  Разгледай актуалните клинични проучвания и открий нови възможности за своето здраве.
                 </p>
               </div>
               <YoutubePosterPlayer
@@ -115,9 +114,9 @@ export default async function FindClinicalTrialsPage() {
 
       {/* Client Component for filtering and search */}
       <ClinicalTrialsPageClient
-        initialTags={initialTags}
-        initialPosts={initialPosts}
-        categorySlug={CATEGORY_SLUG}
+        therapeuticAreas={therapeuticAreas}
+        studies={studies}
+        failed={result === null}
       />
     </div>
     </>

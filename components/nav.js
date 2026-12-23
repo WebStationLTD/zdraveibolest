@@ -220,7 +220,7 @@ export default function Navigation({ therapeuticAreas = [] }) {
                 <div className="flow-root">
                   <Link
                     href="/klinichni-prouchvaniya/zdravi-dobrovoltsi"
-                    className="flex items-center justify-center gap-2 -m-2 p-2 px-4 font-medium text-white bg-[#fd9300] hover:bg-[#e48400] rounded-lg transition-colors"
+                    className="flex items-center justify-center gap-2 -m-2 p-2 px-4 font-medium text-[#202020] bg-[#fd9300] hover:bg-[#ffab33] rounded-lg transition-colors"
                     onClick={() => setOpen(false)}
                   >
                     <HeartIcon className="h-4 w-4 flex-shrink-0" />
@@ -294,7 +294,7 @@ export default function Navigation({ therapeuticAreas = [] }) {
                 <div className="flow-root">
                   <Link
                     href="/klinichni-prouchvaniya/zdravi-dobrovoltsi"
-                    className="flex items-center justify-center gap-2 -m-2 p-2 px-4 font-medium text-white bg-[#fd9300] hover:bg-[#e48400] rounded-lg transition-colors"
+                    className="flex items-center justify-center gap-2 -m-2 p-2 px-4 font-medium text-[#202020] bg-[#fd9300] hover:bg-[#ffab33] rounded-lg transition-colors"
                     onClick={() => setOpen(false)}
                   >
                     <HeartIcon className="h-4 w-4 flex-shrink-0" />
@@ -609,7 +609,7 @@ export default function Navigation({ therapeuticAreas = [] }) {
                 {!isClinicalTrialsSection && !isHealthyVolunteersPage && (
                   <Link
                     href="/klinichni-prouchvaniya/zdravi-dobrovoltsi"
-                    className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium text-white bg-[#fd9300] hover:bg-[#e48400] rounded-lg transition-colors whitespace-nowrap"
+                    className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#202020] bg-[#fd9300] hover:bg-[#ffab33] rounded-lg transition-colors whitespace-nowrap"
                   >
                     <HeartIcon className="h-4 w-4 flex-shrink-0" />
                     <span className="hidden 2xl:inline">Здрави доброволци</span>
@@ -639,7 +639,7 @@ export default function Navigation({ therapeuticAreas = [] }) {
               {isClinicalTrialsSection && !isHealthyVolunteersPage && (
                 <Link
                   href="/klinichni-prouchvaniya/zdravi-dobrovoltsi"
-                  className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium text-white bg-[#fd9300] hover:bg-[#e48400] rounded-lg transition-colors whitespace-nowrap"
+                  className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#202020] bg-[#fd9300] hover:bg-[#ffab33] rounded-lg transition-colors whitespace-nowrap"
                 >
                   <HeartIcon className="h-4 w-4 flex-shrink-0" />
                   <span className="hidden 2xl:inline">Здрави доброволци</span>

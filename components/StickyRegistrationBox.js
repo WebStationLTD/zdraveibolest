@@ -38,7 +38,7 @@ export default function StickyRegistrationBox() {
 
           <Link
             href={registrationLink}
-            className="inline-flex items-center justify-center rounded-lg bg-[#f0a020] hover:bg-[#e09010] px-8 py-3 text-base font-semibold text-white shadow-md transition-colors"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#fd9300] px-8 py-3 text-base font-semibold text-[#202020] shadow-md transition-colors hover:bg-[#ffab33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Заяви интерес
           </Link>

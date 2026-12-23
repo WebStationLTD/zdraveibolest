@@ -8,7 +8,7 @@ import { cache } from "react";
  */
 export const getPostBySlug = cache(async (slug) => {
   return await fetchAPI(
-    `posts?slug=${slug}&_fields=id,slug,yoast_head_json,date,modified,title,content,tags,author&_embed=author`
+    `posts?slug=${slug}&_fields=id,slug,yoast_head_json,date,modified,title,content,tags,categories,author&_embed=author`
   );
 });
 

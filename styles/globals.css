@@ -18,6 +18,37 @@ main p.text-center {
   hyphens: manual;
 }
 
+main .text-left,
+main .text-left p,
+main p.text-left {
+  text-align: left;
+  hyphens: manual;
+}
+
+html {
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 639px) {
+  main p,
+  main li,
+  .prose p,
+  .prose li {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+
+  main .text-center,
+  main .text-center p,
+  main p.text-center,
+  .prose .text-center,
+  .prose p.text-center {
+    text-align: center;
+    hyphens: manual;
+  }
+}
+
 /* Custom theme variables */
 :root {
   --color-teal-primary: #04737d;

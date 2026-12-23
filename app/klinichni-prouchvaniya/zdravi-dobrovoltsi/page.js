@@ -282,8 +282,7 @@ export default function ZdraviDobrovolciPage() {
                 Здрави доброволци
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
-                Как работи{" "}
-                <span className="text-[#60B4FF]">участието</span>
+                Клинично проучване за здрави доброволци
               </h1>
               <p className="text-xl text-blue-200 font-semibold mb-4">
                 Участие като здрав доброволец в клинично проучване

@@ -1,36 +1,30 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 /**
  * Search component for clinical trials
  */
-export default function ClinicalTrialsSearch({ onSearch, initialValue = "", isSearching = false }) {
-  const [searchTerm, setSearchTerm] = useState(initialValue);
-
-  useEffect(() => {
-    onSearch(searchTerm);
-  }, [searchTerm, onSearch]);
-
+export default function ClinicalTrialsSearch({ inputRef, onSearch, value = "", isSearching = false }) {
   return (
     <div className="w-full">
+      <label htmlFor="search-articles" className="mb-1.5 block font-sans text-sm font-semibold text-gray-900">
+        <span className="hidden sm:inline">Търсене по заболяване</span>
+        <span className="sm:hidden">Заболяване</span>
+      </label>
       <div className="relative">
-        <label htmlFor="search-articles" className="sr-only">
-          Търси статии за клинични проучвания
-        </label>
         <input
-          type="search"
+          ref={inputRef}
+          type="text"
           id="search-articles"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Търси статии..."
-          className="w-full pl-14 pr-6 py-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#04737d] focus:border-[#04737d] text-base transition-all shadow-sm hover:shadow-md"
-          aria-label="Търси статии за клинични проучвания"
+          value={value}
+          onChange={(e) => onSearch(e.target.value)}
+          placeholder="Потърси…"
+          className={`h-12 w-full rounded-lg border border-gray-300 bg-white font-sans text-base text-gray-900 placeholder:text-gray-500 hover:border-[#04737d] focus:border-[#04737d] focus:outline-none focus:ring-2 focus:ring-[#04737d] sm:pl-10 ${value ? "pl-2.5 pr-11" : "pl-8 pr-2"}`}
         />
         {isSearching ? (
           <svg
-            className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-[#04737d] animate-spin"
+            className="absolute left-3 top-1/2 hidden size-5 -translate-y-1/2 motion-safe:animate-spin text-[#04737d] sm:block"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -51,17 +45,20 @@ export default function ClinicalTrialsSearch({ onSearch, initialValue = "", isSe
             ></path>
           </svg>
         ) : (
-          <MagnifyingGlassIcon className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400" aria-hidden="true" />
+          <MagnifyingGlassIcon className={`pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-gray-500 sm:left-3 sm:block sm:size-5 ${value ? "hidden" : ""}`} aria-hidden="true" />
         )}
-        {searchTerm && !isSearching && (
+        {value && (
           <button
             type="button"
-            onClick={() => setSearchTerm("")}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-all"
+            onClick={() => {
+              inputRef?.current?.focus();
+              onSearch("");
+            }}
+            className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-gray-600 hover:bg-gray-100"
             aria-label="Изчисти търсенето"
           >
             <svg
-              className="w-5 h-5"
+              className="h-5 w-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

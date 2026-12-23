@@ -1,5 +1,7 @@
 import { getSiteUrl } from "../lib/site";
 import { decodeCategorySlug } from "../lib/category-routing";
+import { getClinicalStudyPath } from "../lib/clinical-study-routing";
+import { getClinicalStudies } from "../services/clinical-studies";
 import {
   getSitemapBlogPosts,
   getSitemapBlogCategories,
@@ -56,11 +58,13 @@ export default async function sitemap() {
 
   let posts = [];
   let categories = [];
+  let studies = [];
 
   try {
-    [posts, categories] = await Promise.all([
+    [posts, categories, studies] = await Promise.all([
       getSitemapBlogPosts(),
       getSitemapBlogCategories(),
+      getClinicalStudies({ includeMedia: false }).catch(() => []),
     ]);
   } catch {
     // Return static routes only if WordPress is unreachable
@@ -96,5 +100,10 @@ export default async function sitemap() {
     ...staticEntries,
     ...postEntries,
     ...categoryEntries,
+    ...studies.map((study) => entry(siteUrl, getClinicalStudyPath(study.slug), {
+      lastModified: toLastModified(study.modified),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })),
   ];
 }

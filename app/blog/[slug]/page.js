@@ -3,6 +3,7 @@ import { getServices } from "../../../services/services";
 import BlogPostContent from "../../../components/BlogPostContent";
 import StickyRegistrationBox from "../../../components/StickyRegistrationBox";
 import HealthyVolunteerForm from "../../../components/HealthyVolunteerForm";
+import HerpesTrialInvite from "../../../components/HerpesTrialInvite";
 import JsonLd from "../../../components/JsonLd";
 import {
   buildArticleFaqSchema,
@@ -113,6 +114,7 @@ export default async function PostPage({ params }) {
                   className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white"
                   dangerouslySetInnerHTML={{ __html: post[0].title.rendered }}
                 />
+                {!(Array.isArray(post[0].categories) && post[0].categories.includes(21)) && (
                 <div className="mt-6 flex items-center justify-center gap-4 text-white/80">
                   <time dateTime={new Date(post[0].date).toISOString()}>
                     {new Date(post[0].date).toLocaleDateString('bg-BG', {
@@ -122,6 +124,7 @@ export default async function PostPage({ params }) {
                     })}
                   </time>
                 </div>
+                )}
               </div>
               <svg
                 viewBox="0 0 1024 1024"
@@ -157,6 +160,7 @@ export default async function PostPage({ params }) {
                     className="w-full h-auto mb-10 rounded-2xl shadow-lg"
                   />
                 )}
+                {post[0].id === 851 && <HerpesTrialInvite />}
                 <BlogPostContent
                   content={post[0].content.rendered}
                   therapeuticAreas={therapeuticAreas}

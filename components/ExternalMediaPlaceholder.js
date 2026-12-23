@@ -38,9 +38,9 @@ export default function ExternalMediaPlaceholder({
           poster ? "text-white" : "text-[#173f43]"
         }`}
       >
-        <h3 className="text-lg font-bold">{title}</h3>
+        <p className="text-left text-lg font-bold">{title}</p>
         <p
-          className={`mt-2 text-sm leading-6 ${
+          className={`mt-2 text-left text-sm leading-6 ${
             poster ? "text-white/90" : "text-gray-700"
           }`}
         >

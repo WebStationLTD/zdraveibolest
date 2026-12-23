@@ -98,7 +98,7 @@ export default function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <JsonLd id="structured-data" data={getGlobalStructuredData()} />
       </head>
-      <body className={lora.className}>
+      <body className={`${lora.className} pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))]`}>
         <ConsentProvider>
           <AuthProvider>
             <NextTopLoader showSpinner={false} color="#129160" />

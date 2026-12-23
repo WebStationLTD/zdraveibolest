@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TrialSteps from "./TrialSteps";
+import styles from "./DiabetesType2Page.module.css";
 
 function d(px) {
   return `calc(${px} / 1884 * 100cqi)`;
@@ -148,6 +149,7 @@ function Mark({ ok }) {
 function Point({ ok, children }) {
   return (
     <div
+      className={styles.point}
       style={{
         display: "flex",
         alignItems: "flex-start",
@@ -219,14 +221,21 @@ function HeroBlob({ className, style }) {
   );
 }
 
-export default function DiabetesType2Page() {
+export default function DiabetesType2Page({ sections = {} }) {
+  const { hero, overview, consultation } = sections;
+  const emails = hero?.emails ?? [
+    { href: "mailto:info@zdraveibolest.bg", label: "info@zdraveibolest.bg" },
+    { href: "mailto:office@zdraveibolest.bg", label: "office@zdraveibolest.bg" },
+  ];
   return (
-    <div style={{ background: "#FEFEFE", color: "#212529" }}>
+    <div className={styles.page} style={{ background: "#FEFEFE", color: "#212529" }}>
       <div
         className="mx-auto w-full max-w-[1884px]"
         style={{ containerType: "inline-size", display: "flex", flexDirection: "column", alignItems: "stretch" }}
       >
         <section
+          data-study-section="hero"
+          data-content-source={hero ? "wordpress" : "local"}
           style={{
             position: "relative",
             width: "100%",
@@ -265,10 +274,10 @@ export default function DiabetesType2Page() {
                 color: "#fff",
               }}
             >
-              Иновативен подход при пациенти с диабет тип 2
+              {hero?.heading ?? "Иновативен подход при пациенти с диабет тип 2"}
             </h1>
-            <Link href={APPLY_HREF} style={{ ...buttonStyle, marginTop: d(36), width: "fit-content" }}>
-              Кандидатствай
+            <Link href={hero?.apply.href ?? APPLY_HREF} style={{ ...buttonStyle, marginTop: d(36), width: "fit-content" }}>
+              {hero?.apply.label ?? "Кандидатствай"}
             </Link>
           </div>
 
@@ -287,28 +296,25 @@ export default function DiabetesType2Page() {
               color: "#fff",
             }}
           >
-            <p style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(26), lineHeight: d(32) }}>
-              Имате въпроси?
-              <br />
-              Свържете се с нас.
+            <p style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(26), lineHeight: d(32), whiteSpace: "pre-line" }}>
+              {hero?.contactHeading ?? "Имате въпроси?\nСвържете се с нас."}
             </p>
             <p style={{ margin: `${d(22)} 0 0`, fontSize: d(13), lineHeight: d(18), letterSpacing: d(1.2), textTransform: "uppercase" }}>
               Телефон
             </p>
-            <a href="tel:+359889267195" style={{ color: "#fff", fontWeight: 600, fontSize: d(20), lineHeight: d(28) }}>
-              0889 267 195
+            <a href={hero?.phone.href ?? "tel:+359889267195"} style={{ color: "#fff", fontWeight: 600, fontSize: d(20), lineHeight: d(28) }}>
+              {hero?.phone.label ?? "0889 267 195"}
             </a>
             <p style={{ margin: `${d(16)} 0 0`, fontSize: d(13), lineHeight: d(18), letterSpacing: d(1.2), textTransform: "uppercase" }}>
               Имейл
             </p>
             <p style={{ margin: `${d(6)} 0 0`, display: "flex", flexDirection: "column", gap: d(4), fontSize: d(15), lineHeight: d(22) }}>
-              <a href="mailto:info@zdraveibolest.bg" style={{ color: "#fff" }}>info@zdraveibolest.bg</a>
-              <a href="mailto:office@zdraveibolest.bg" style={{ color: "#fff" }}>office@zdraveibolest.bg</a>
+              {emails.map(({ href, label }) => <a key={href} href={href} style={{ color: "#fff" }}>{label}</a>)}
             </p>
           </aside>
         </section>
 
-        <section style={{ display: "flex", justifyContent: "center", paddingTop: d(80), paddingBottom: d(16.84), background: "#FEFEFE" }}>
+        <section data-study-section="overview" data-content-source={overview ? "wordpress" : "local"} style={{ display: "flex", justifyContent: "center", paddingTop: d(80), paddingBottom: d(16.84), background: "#FEFEFE" }}>
           <div
             style={{
               boxSizing: "border-box",
@@ -325,16 +331,16 @@ export default function DiabetesType2Page() {
           >
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: d(17), width: d(700) }}>
               <p style={{ margin: 0, fontSize: d(14), lineHeight: "140%", letterSpacing: "0.2em", textTransform: "uppercase", color: "#00A4B2" }}>
-                Диабет тип 2
+                {overview?.kicker ?? "Диабет тип 2"}
               </p>
               <h2 style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(30), lineHeight: "150%", textAlign: "center", color: "#212529" }}>
-                Какво представлява диабет тип 2?
+                {overview?.heading ?? "Какво представлява диабет тип 2?"}
               </h2>
               <span style={{ width: d(36), borderTop: `${d(4)} solid #00A4B2` }} />
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: d(20), width: d(1161.84) }}>
-              {summary.map((paragraph) => (
-                <p key={paragraph} style={{ margin: 0, fontSize: d(16), lineHeight: d(26), color: "#212529" }}>
+              {(overview?.paragraphs ?? summary).map((paragraph, index) => (
+                <p key={index} style={{ margin: 0, fontSize: d(16), lineHeight: d(26), color: "#212529" }}>
                   {paragraph}
                 </p>
               ))}
@@ -342,13 +348,13 @@ export default function DiabetesType2Page() {
           </div>
         </section>
 
-        <section style={{ display: "flex", justifyContent: "center", paddingTop: d(80), background: "#FEFEFE" }}>
+        <section data-study-section="team" data-content-source={sections.team ? "wordpress" : "local"} style={{ display: "flex", justifyContent: "center", paddingTop: d(80), background: "#FEFEFE" }}>
           <div style={{ width: d(1278) }}>
             <h2 style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(30), lineHeight: d(45), color: "#212529" }}>
-              Нашият екип
+              {sections.team?.heading ?? "Нашият екип"}
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: d(24), marginTop: d(28) }}>
-              {team.map((person) => (
+              {(sections.team?.items ?? team).map((person) => (
                 <article
                   key={person.name}
                   style={{
@@ -376,8 +382,7 @@ export default function DiabetesType2Page() {
                       {person.role}
                     </p>
                     <p style={{ margin: `${d(14)} 0 0`, fontSize: d(16), lineHeight: d(26), color: "#212529" }}>{person.shortText}</p>
-                    <details className="group" style={{ display: "flex", flexDirection: "column", marginTop: d(14) }}>
-                      <p style={{ order: 1, margin: `0 0 ${d(16)}`, fontSize: d(16), lineHeight: d(26), color: "#212529" }}>{person.moreText}</p>
+                    {person.moreText && <details className="group" style={{ display: "flex", flexDirection: "column", marginTop: d(14) }}>
                       <summary
                         className="[&::-webkit-details-marker]:hidden"
                         style={{
@@ -395,7 +400,8 @@ export default function DiabetesType2Page() {
                         <span className="group-open:hidden">Повече информация</span>
                         <span className="hidden group-open:inline">По-малко</span>
                       </summary>
-                    </details>
+                      <p style={{ order: 1, margin: `0 0 ${d(16)}`, fontSize: d(16), lineHeight: d(26), color: "#212529" }}>{person.moreText}</p>
+                    </details>}
                   </div>
                 </article>
               ))}
@@ -403,7 +409,7 @@ export default function DiabetesType2Page() {
           </div>
         </section>
 
-        <section style={{ display: "flex", justifyContent: "center", paddingTop: d(80), paddingBottom: d(84), background: "#FEFEFE" }}>
+        <section data-study-section="innovations" data-content-source={sections.innovations ? "wordpress" : "local"} style={{ display: "flex", justifyContent: "center", paddingTop: d(80), paddingBottom: d(84), background: "#FEFEFE" }}>
           <div style={{ width: d(1278) }}>
             <div style={{ display: "flex", gap: d(16), width: d(1162) }}>
               <span
@@ -422,16 +428,17 @@ export default function DiabetesType2Page() {
                 ◷
               </span>
               <h2 style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(30), lineHeight: d(45), color: "#212529" }}>
-                7 интересни иновации в областта на диабета
+                {sections.innovations?.heading ?? "7 интересни иновации в областта на диабета"}
               </h2>
             </div>
             <div style={{ marginTop: d(24) }}>
-              <TrialSteps steps={innovations} label="Иновации при диабет" itemLabel="Иновация" />
+              <TrialSteps steps={sections.innovations?.items ?? innovations} label="Иновации при диабет" itemLabel="Иновация" />
             </div>
           </div>
         </section>
 
         <section
+          className={styles.checklists}
           style={{
             position: "relative",
             overflow: "clip",
@@ -444,28 +451,28 @@ export default function DiabetesType2Page() {
         >
           <HeroRings className="absolute h-full w-full" id="care-rings" style={{ left: d(-121), top: d(494), width: d(682), height: d(255) }} />
           <div style={{ position: "relative", zIndex: 1, display: "flex", gap: d(30), width: d(1278), padding: `${d(30)} 0` }}>
-            <article style={{ flex: "1 1 0", background: "#fff", border: "1px solid #C8DCDA", boxShadow: "0px 12px 28px rgba(3, 80, 87, 0.08)", borderRadius: d(20), overflow: "hidden" }}>
+            <article data-study-section="important" data-content-source={sections.important ? "wordpress" : "local"} style={{ flex: "1 1 0", background: "#fff", border: "1px solid #C8DCDA", boxShadow: "0px 12px 28px rgba(3, 80, 87, 0.08)", borderRadius: d(20), overflow: "hidden" }}>
               <header style={{ display: "flex", alignItems: "center", gap: d(14), padding: `${d(22)} ${d(24)}`, borderBottom: "1px solid #D6E5E3" }}>
                 <span style={{ width: d(38), height: d(38), borderRadius: "50%", background: "#04737D", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: d(20), flex: "none" }}>✓</span>
                 <h2 style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(23), lineHeight: d(34), color: "#212529" }}>
-                  Какво е важно при диабет тип 2?
+                  {sections.important?.heading ?? "Какво е важно при диабет тип 2?"}
                 </h2>
               </header>
               <div style={{ display: "flex", flexDirection: "column", gap: d(12), padding: d(24) }}>
-                {importantPoints.map((item) => (
+                {(sections.important?.items ?? importantPoints).map((item) => (
                   <Point key={item} ok>{item}</Point>
                 ))}
               </div>
             </article>
-            <article style={{ flex: "1 1 0", background: "#fff", border: "1px solid #C8DCDA", boxShadow: "0px 12px 28px rgba(3, 80, 87, 0.08)", borderRadius: d(20), overflow: "hidden" }}>
+            <article data-study-section="complications" data-content-source={sections.complications ? "wordpress" : "local"} style={{ flex: "1 1 0", background: "#fff", border: "1px solid #C8DCDA", boxShadow: "0px 12px 28px rgba(3, 80, 87, 0.08)", borderRadius: d(20), overflow: "hidden" }}>
               <header style={{ display: "flex", alignItems: "center", gap: d(14), padding: `${d(22)} ${d(24)}`, borderBottom: "1px solid #D6E5E3" }}>
                 <span style={{ width: d(38), height: d(38), borderRadius: "50%", background: "#FD9300", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: d(20), flex: "none" }}>!</span>
                 <h2 style={{ margin: 0, fontFamily: georgia, fontWeight: 400, fontSize: d(23), lineHeight: d(34), color: "#212529" }}>
-                  Какви усложнения могат да възникнат?
+                  {sections.complications?.heading ?? "Какви усложнения могат да възникнат?"}
                 </h2>
               </header>
               <div style={{ display: "flex", flexDirection: "column", gap: d(12), padding: d(24) }}>
-                {complicationPoints.map((item) => (
+                {(sections.complications?.items ?? complicationPoints).map((item) => (
                   <Point key={item} ok={false}>{item}</Point>
                 ))}
               </div>
@@ -473,10 +480,10 @@ export default function DiabetesType2Page() {
           </div>
         </section>
 
-        <section style={{ display: "flex", justifyContent: "center", paddingTop: d(80) }}>
+        <section data-study-section="care" data-content-source={sections.care?.length ? "wordpress" : "local"} style={{ display: "flex", justifyContent: "center", paddingTop: d(80) }}>
           <article style={{ width: d(1278), background: "#fff", border: "1px solid #C8DCDA", boxShadow: "0px 12px 28px rgba(3, 80, 87, 0.08)", borderRadius: d(20), overflow: "hidden" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: d(12), padding: d(24) }}>
-              {carePoints.map(([title, text]) => (
+              {(sections.care?.length ? sections.care : carePoints).map(([title, text]) => (
                 <Point key={title} ok>
                   <span style={{ fontWeight: 700 }}>{title}</span>
                   <span style={{ display: "block", marginTop: d(4) }}>{text}</span>
@@ -486,7 +493,7 @@ export default function DiabetesType2Page() {
           </article>
         </section>
 
-        <section style={{ display: "flex", justifyContent: "center", padding: `${d(28)} 0 ${d(80)}` }}>
+        <section data-study-section="consultation" data-content-source={consultation ? "wordpress" : "local"} style={{ display: "flex", justifyContent: "center", padding: `${d(28)} 0 ${d(80)}` }}>
           <div
             style={{
               position: "relative",
@@ -500,10 +507,8 @@ export default function DiabetesType2Page() {
           >
             <span style={{ position: "absolute", width: d(170), height: d(170), right: d(-40), top: d(-42), border: `${d(14)} solid rgba(255,255,255,0.09)`, borderRadius: "50%" }} />
             <div style={{ position: "relative", display: "flex", alignItems: "center", gap: d(48) }}>
-              <h2 style={{ margin: 0, width: d(618), flex: "none", fontFamily: georgia, fontWeight: 500, fontSize: d(42.81), lineHeight: d(48), color: "#fff" }}>
-                Безплатна
-                <br />
-                консултация
+              <h2 style={{ margin: 0, width: d(618), flex: "none", fontFamily: georgia, fontWeight: 500, fontSize: d(42.81), lineHeight: d(48), color: "#fff", whiteSpace: "pre-line" }}>
+                {consultation?.heading ?? "Безплатна\nконсултация"}
               </h2>
               <div
                 style={{
@@ -517,10 +522,10 @@ export default function DiabetesType2Page() {
                 }}
               >
                 <p style={{ margin: `0 0 ${d(22)}`, fontSize: d(16), lineHeight: d(24), color: "#fff", textAlign: "left", hyphens: "manual", WebkitHyphens: "manual" }}>
-                  Получете повече информация за съвременните подходи при диабет тип 2 и възможностите за специализирана медицинска грижа от компетентно лице.
+                  {consultation?.text ?? "Получете повече информация за съвременните подходи при диабет тип 2 и възможностите за специализирана медицинска грижа от компетентно лице."}
                 </p>
                 <Link
-                  href="/contact"
+                  href={consultation?.link.href ?? "/contact"}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -536,7 +541,7 @@ export default function DiabetesType2Page() {
                     textDecoration: "none",
                   }}
                 >
-                  Свържете се с нас
+                  {consultation?.link.label ?? "Свържете се с нас"}
                 </Link>
               </div>
             </div>

@@ -43,8 +43,10 @@
 - [Пациенти](https://zdraveibolest.bg/klinichni-prouchvaniya/patsienti): Клинични проучвания за пациенти – кандидатура и стъпки за участие.
 - [Пътят на пациента](https://zdraveibolest.bg/patiat-na-patsienta): Стъпки от първи контакт до финално посещение.
 - [Често задавани въпроси](https://zdraveibolest.bg/chesto-zadavani-vaprosi): FAQ за безопасност, права и възнаграждение.
+- [Клинично проучване за здрави доброволци](https://zdraveibolest.bg/klinichni-prouchvaniya/klinichno-izpitvane-na-nov-lekarstven-2)
+- [Клинично изпитване на нов лекарствен продукт за лечение на генитален херпес](https://zdraveibolest.bg/klinichni-prouchvaniya/klinichno-izpitvane-na-nov-lekarstven)
 
-## Публикации (100 статии)
+## Публикации (98 статии)
 Всички публикации са на `/blog/{slug}` с JSON-LD тип MedicalWebPage.
 
 ### Акушер-гинекология
@@ -96,10 +98,6 @@
 - [Предсърдно мъждене: Симптоми, причини и съвременно лечение](https://zdraveibolest.bg/blog/predsardno-mazhdene-simptomi-prichini-i-savremenno-lechenie)
 - [Сърдечна недостатъчност](https://zdraveibolest.bg/blog/sardechna-nedostatachnost)
 - [Хипертония](https://zdraveibolest.bg/blog/hipertoniya)
-
-### Клинични проучвания
-- [Клинично изпитване на нов лекарствен продукт за лечение на генитален херпес](https://zdraveibolest.bg/blog/klinichno-izpitvane-na-nov-lekarstven-2)
-- [Клинично изпитване на нов лекарствен продукт за лечение на генитален херпес](https://zdraveibolest.bg/blog/klinichno-izpitvane-na-nov-lekarstven)
 
 ### Неврология
 - [Алцхаймер и деменция](https://zdraveibolest.bg/blog/alczhajmer-i-demencziya)

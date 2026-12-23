@@ -1,13 +1,20 @@
 import Link from "next/link";
-import { ChevronRightIcon, HomeIcon } from "@heroicons/react/24/outline";
+import { ChevronLeftIcon, ChevronRightIcon, HomeIcon } from "@heroicons/react/24/outline";
 
 /**
  * Breadcrumbs navigation component
  */
-export default function Breadcrumbs({ items }) {
+export default function Breadcrumbs({ items, compactMobile = false }) {
+  const parent = compactMobile ? items.slice().reverse().find((item) => item.href) : null;
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex items-center gap-2 text-sm">
+    <nav aria-label={parent ? "Навигационна пътека" : "Breadcrumb"} className={parent ? "mb-3 sm:mb-6" : "mb-6"}>
+      {parent && (
+        <Link href={parent.href} className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-medium text-[#035057] sm:hidden">
+          <ChevronLeftIcon className="size-4 shrink-0" aria-hidden="true" />
+          {parent.label}
+        </Link>
+      )}
+      <ol className={`${parent ? "hidden sm:flex" : "flex"} items-center gap-2 text-sm`}>
         <li>
           <Link
             href="/"

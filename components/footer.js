@@ -31,7 +31,7 @@ export default function Footer() {
   const navigation = isClinicalTrialsSection ? clinicalNavigation : standardNavigation;
 
   return (
-    <footer className="bg-[#035057] text-white py-12 md:py-16">
+    <footer className="bg-[#035057] pb-24 pt-12 text-white md:pb-28 md:pt-16">
       <div className="px-5">
         <div className="mx-auto w-[95%] md:w-[80%]">
           {/* Navigation Links */}

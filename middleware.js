@@ -10,6 +10,20 @@ import {
   legacyCategorySlug,
   legacyPostSlug,
 } from "./lib/legacy-slug-redirects";
+import {
+  CLINICAL_CATALOG_PATH,
+  LEGACY_STUDY_CATEGORY_SLUG,
+  getClinicalStudyPath,
+  isMigratedStudySlug,
+} from "./lib/clinical-study-routing";
+
+function decodeSlug(segment) {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
 
 export function middleware(request) {
   const { pathname, search } = request.nextUrl;
@@ -50,9 +64,12 @@ export function middleware(request) {
 
   const legacyBlogCategoryMatch = pathname.match(/^\/blog\/category\/(.+?)\/?$/);
   if (legacyBlogCategoryMatch) {
-    const rawSlug = decodeURIComponent(legacyBlogCategoryMatch[1]);
+    const rawSlug = decodeSlug(legacyBlogCategoryMatch[1]);
     const categorySlug = legacyCategorySlug(rawSlug) || rawSlug;
     const cleanSearch = stripRedundantPaginationSearch(search);
+    if (categorySlug === LEGACY_STUDY_CATEGORY_SLUG) {
+      return NextResponse.redirect(new URL(`${CLINICAL_CATALOG_PATH}${cleanSearch}`, request.url), 301);
+    }
     return NextResponse.redirect(
       new URL(`/kategoriya/${categorySlug}${cleanSearch}`, request.url),
       301
@@ -61,7 +78,12 @@ export function middleware(request) {
 
   const blogPostMatch = pathname.match(/^\/blog\/([^/]+)\/?$/);
   if (blogPostMatch) {
-    const nextSlug = legacyPostSlug(decodeURIComponent(blogPostMatch[1]));
+    const rawSlug = decodeSlug(blogPostMatch[1]);
+    const nextSlug = legacyPostSlug(rawSlug);
+    const studySlug = nextSlug || rawSlug;
+    if (isMigratedStudySlug(studySlug)) {
+      return NextResponse.redirect(new URL(`${getClinicalStudyPath(studySlug)}${search}`, request.url), 301);
+    }
     if (nextSlug) {
       const cleanSearch = stripRedundantPaginationSearch(search);
       return NextResponse.redirect(
@@ -84,9 +106,12 @@ export function middleware(request) {
   // /kategoriya/{slug}?page=1 → /kategoriya/{slug}
   const kategoriyaMatch = pathname.match(/^\/kategoriya\/([^/]+)\/?$/);
   if (kategoriyaMatch) {
-    const rawSlug = decodeURIComponent(kategoriyaMatch[1]);
+    const rawSlug = decodeSlug(kategoriyaMatch[1]);
     const nextSlug = legacyCategorySlug(rawSlug) || rawSlug;
     const cleanSearch = stripRedundantPaginationSearch(search);
+    if (nextSlug === LEGACY_STUDY_CATEGORY_SLUG) {
+      return NextResponse.redirect(new URL(`${CLINICAL_CATALOG_PATH}${cleanSearch}`, request.url), 301);
+    }
     if (nextSlug !== rawSlug || cleanSearch !== search) {
       return NextResponse.redirect(
         new URL(`/kategoriya/${nextSlug}${cleanSearch}`, request.url),

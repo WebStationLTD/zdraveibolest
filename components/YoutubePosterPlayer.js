@@ -21,7 +21,9 @@ export default function YoutubePosterPlayer({
 
   return (
     <div
-      className={`relative aspect-video overflow-hidden rounded-2xl md:rounded-3xl bg-black shadow-2xl ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-black shadow-2xl md:rounded-3xl ${
+        preferences.externalMedia ? "aspect-video" : ""
+      } ${className}`}
     >
       {!preferences.externalMedia ? (
         <ExternalMediaPlaceholder
@@ -29,7 +31,7 @@ export default function YoutubePosterPlayer({
           service="YouTube"
           poster={poster}
           onAllow={() => setPlaying(true)}
-          className="absolute inset-0 h-full w-full"
+          className="min-h-56 w-full"
         />
       ) : playing ? (
         <iframe

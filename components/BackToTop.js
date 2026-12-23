@@ -37,7 +37,7 @@ export default function BackToTop() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-24 z-50 p-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-opacity-50"
+          className="fixed bottom-6 right-24 z-50 cursor-pointer rounded-full bg-[#04737d] p-3 text-white shadow-lg transition-colors hover:bg-[#035057] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04737d]"
           aria-label="Скролни нагоре"
         >
           <ArrowUpIcon className="h-6 w-6" />

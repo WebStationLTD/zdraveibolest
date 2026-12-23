@@ -1,0 +1,185 @@
+@media (max-width: 1023px) {
+  .page [data-study-section] h1 {
+    font-size: clamp(2rem, 5vw, 3rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: normal !important;
+    width: auto !important;
+  }
+
+  .page [data-study-section] h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .page [data-study-section] h3 {
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .page [data-study-section] p,
+  .page [data-study-section] a,
+  .page [data-study-section] summary {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .page [data-study-section] p {
+    margin-block: .5rem 0 !important;
+  }
+
+  .page [data-study-section] a,
+  .page [data-study-section] summary {
+    overflow-wrap: anywhere;
+  }
+
+  .page [data-study-section="hero"] {
+    display: grid;
+    align-content: start;
+    padding: 1.5rem 1rem;
+    gap: 1.5rem;
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: .75rem !important;
+  }
+
+  .page [data-study-section="hero"] > svg {
+    opacity: .25;
+  }
+
+  .page [data-study-section="hero"] > div,
+  .page [data-study-section="hero"] > aside {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .page [data-study-section="hero"] > aside {
+    padding: 1rem !important;
+  }
+
+  .page [data-study-section="hero"] > div > a,
+  .page [data-study-section="consultation"] a,
+  .page [data-study-section="team"] summary {
+    min-height: 44px;
+    height: auto !important;
+    padding: .5rem .85rem !important;
+  }
+
+  .page [data-study-section="hero"] > div > a {
+    margin-top: 1rem !important;
+  }
+
+  .page [data-study-section="hero"] > div > a,
+  .page [data-study-section="consultation"] a {
+    color: #202020 !important;
+    border-radius: .5rem !important;
+  }
+
+  .page section[data-study-section]:not([data-study-section="hero"]),
+  .page .checklists {
+    padding: 1.5rem 1rem !important;
+  }
+
+  .page [data-study-section] > div,
+  .page [data-study-section] > article,
+  .page [data-study-section="overview"] > div > div,
+  .page [data-study-section="innovations"] > div > div,
+  .page [data-study-section="consultation"] h2,
+  .page [data-study-section="consultation"] h2 + div,
+  .page .checklists > div {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .page [data-study-section="overview"] > div,
+  .page [data-study-section="team"] article,
+  .page [data-study-section="consultation"] > div,
+  .page [data-study-section="consultation"] h2 + div {
+    padding: 1rem !important;
+  }
+
+  .page [data-study-section="overview"] > div,
+  .page [data-study-section="overview"] > div > div,
+  .page [data-study-section="team"] article,
+  .page [data-study-section="consultation"] > div > div,
+  .page .checklists > div {
+    gap: 1rem !important;
+  }
+
+  .page [data-study-section="team"] article {
+    flex-wrap: wrap;
+  }
+
+  .page [data-study-section="team"] img {
+    width: 112px !important;
+    height: 148px !important;
+  }
+
+  .page [data-study-section="team"] article > div {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  .page [data-study-section="team"] details {
+    margin-top: .75rem !important;
+  }
+
+  .page [data-study-section="consultation"] > div > div,
+  .page .checklists > div {
+    flex-direction: column;
+    align-items: stretch !important;
+    padding-block: 0 !important;
+  }
+
+  .page .checklists article > *,
+  .page .point {
+    gap: .75rem !important;
+    padding: .75rem !important;
+  }
+
+  .page [data-study-section="care"] > article > div {
+    grid-template-columns: 1fr !important;
+    padding: .75rem !important;
+  }
+
+  .page .point > span {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 14px !important;
+  }
+
+  .page .point > div {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .page [data-study-section="innovations"] [role="region"] [tabindex] {
+    gap: 12px !important;
+    padding-top: 0 !important;
+  }
+
+  .page [data-study-section="innovations"] [data-slide] {
+    flex-basis: 100% !important;
+    padding: 1rem !important;
+  }
+
+  .page [data-study-section="innovations"] [role="region"] > div > span,
+  .page [data-study-section="innovations"] [data-slide] > span {
+    display: none;
+  }
+
+  .page [data-study-section="innovations"] [role="region"] button {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .page [data-study-section="innovations"] [role="region"] button svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .page [data-study-section="innovations"] [role="region"] nav {
+    display: none !important;
+  }
+}

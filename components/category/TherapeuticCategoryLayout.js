@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPostCardExcerpt } from "../../lib/excerpt";
 
 function getPostFeaturedImage(post) {
   const media = post?._embedded?.["wp:featuredmedia"]?.[0];
@@ -86,19 +87,9 @@ export default function TherapeuticCategoryLayout({ category, posts, slug }) {
               const imageOnLeft = index % 2 === 0;
               const featuredImage = getPostFeaturedImage(post);
 
-              const rawText =
-                post.content?.rendered || post.excerpt?.rendered || "";
-              const textContent = rawText
-                .replace(/<[^>]+>/g, "")
-                .replace(/\[&hellip;\]/g, "")
-                .replace(/&hellip;/g, "")
-                .replace(/\[…\]/g, "")
-                .replace(/&#8230;/g, "")
-                .trim();
-
-              const excerpt = textContent
-                ? textContent.substring(0, 500) + "..."
-                : "Прочетете цялата статия за повече информация.";
+              const excerpt =
+                getPostCardExcerpt(post, 280) ||
+                "Прочетете цялата статия за повече информация.";
 
               return (
                 <div

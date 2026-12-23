@@ -2,14 +2,29 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { searchContent, getTotalResultsCount } from '../services/search';
-import Link from 'next/link';
+import { emptySearchResults, searchContent, getTotalResultsCount } from '../services/search';
+import { cleanPostExcerpt } from '../lib/excerpt';
+import { getClinicalStudyPath } from '../lib/clinical-study-routing';
 import { useRouter } from 'next/navigation';
+
+const GROUPS = [
+  { key: 'categories', type: 'category', label: 'Терапевтични области', color: 'bg-[#04737d]/5 text-[#04737d]' },
+  { key: 'studies', type: 'study', label: 'Клинични проучвания', color: 'bg-[#04737d]/5 text-[#04737d]' },
+  { key: 'posts', type: 'post', label: 'Статии', color: 'bg-[#fd9300]/5 text-[#875100]' },
+  { key: 'pages', type: 'page', label: 'Страници', color: 'bg-gray-50 text-gray-600' },
+];
+
+function searchResultPath(type, slug) {
+  if (type === 'study') return getClinicalStudyPath(slug);
+  if (type === 'category') return `/kategoriya/${slug}`;
+  if (type === 'post') return `/blog/${slug}`;
+  return `/${slug}`;
+}
 
 export default function SearchButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState({ posts: [], pages: [], categories: [] });
+  const [results, setResults] = useState(emptySearchResults);
   const [isSearching, setIsSearching] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const searchRef = useRef(null);
@@ -19,23 +34,28 @@ export default function SearchButton() {
   // Debounced search
   useEffect(() => {
     if (query.trim().length < 2) {
-      setResults({ posts: [], pages: [], categories: [] });
+      setResults(emptySearchResults());
+      setIsSearching(false);
       return;
     }
 
     setIsSearching(true);
+    let active = true;
     const timeoutId = setTimeout(async () => {
       try {
         const searchResults = await searchContent(query);
-        setResults(searchResults);
+        if (active) setResults(searchResults);
       } catch (error) {
         console.error('Search failed:', error);
       } finally {
-        setIsSearching(false);
+        if (active) setIsSearching(false);
       }
     }, 300);
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+      active = false;
+      clearTimeout(timeoutId);
+    };
   }, [query]);
 
   // Close on outside click
@@ -60,43 +80,27 @@ export default function SearchButton() {
   }, [isOpen]);
 
   // Keyboard navigation
-  const allResults = [
-    ...results.categories.map(c => ({ ...c, type: 'category' })),
-    ...results.posts.map(p => ({ ...p, type: 'post' })),
-    ...results.pages.map(p => ({ ...p, type: 'page' })),
-  ];
+  const allResults = GROUPS.flatMap(({ key, type }) => results[key].map((item) => ({ ...item, type })));
 
   const handleKeyDown = (e) => {
     if (e.key === 'Escape') {
       setIsOpen(false);
       setQuery('');
-    } else if (e.key === 'ArrowDown') {
+    } else if (e.key === 'ArrowDown' && !isSearching && allResults.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % allResults.length);
-    } else if (e.key === 'ArrowUp') {
+    } else if (e.key === 'ArrowUp' && !isSearching && allResults.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev - 1 + allResults.length) % allResults.length);
-    } else if (e.key === 'Enter' && allResults[selectedIndex]) {
+    } else if (e.key === 'Enter' && !isSearching && allResults[selectedIndex]) {
       e.preventDefault();
       const result = allResults[selectedIndex];
-      const url = result.type === 'category' 
-        ? `/kategoriya/${result.slug}`
-        : result.type === 'post'
-        ? `/blog/${result.slug}`
-        : `/${result.slug}`;
-      router.push(url);
-      setIsOpen(false);
-      setQuery('');
+      handleResultClick(result.type, result.slug);
     }
   };
 
   const handleResultClick = (type, slug) => {
-    const url = type === 'category' 
-      ? `/kategoriya/${slug}`
-      : type === 'post'
-      ? `/blog/${slug}`
-      : `/${slug}`;
-    router.push(url);
+    router.push(searchResultPath(type, slug));
     setIsOpen(false);
     setQuery('');
   };
@@ -138,7 +142,7 @@ export default function SearchButton() {
                 <button
                   onClick={() => {
                     setQuery('');
-                    setResults({ posts: [], pages: [], categories: [] });
+                    setResults(emptySearchResults());
                     inputRef.current?.focus();
                   }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
@@ -170,84 +174,26 @@ export default function SearchButton() {
               </div>
             ) : (
               <div className="py-2">
-                {/* Терапевтични области (Categories) */}
-                {results.categories.length > 0 && (
-                  <div className="mb-3">
-                    <p className="px-4 py-2 text-xs font-medium text-[#04737d] tracking-wider uppercase bg-[#04737d]/5">
-                      Терапевтични области
-                    </p>
-                    {results.categories.map((category, index) => (
-                      <button
-                        key={category.id}
-                        onClick={() => handleResultClick('category', category.slug)}
-                        className={`text-left px-4 py-3 hover:bg-[#04737d]/5 transition-colors w-auto min-w-0 ${
-                          selectedIndex === index ? 'bg-[#04737d]/5' : ''
-                        }`}
-                        style={{ width: '100%' }}
-                      >
-                        <h4 className="text-sm font-medium text-gray-900 mb-1">
-                          {category.name}
-                        </h4>
-                        {category.description && (
-                          <p className="text-xs text-gray-600 line-clamp-1">
-                            {category.description}
-                          </p>
-                        )}
-                      </button>
-                    ))}
+                {GROUPS.map(({ key, type, label, color }) => results[key].length > 0 && (
+                  <div className="mb-3 last:mb-0" key={key}>
+                    <p className={`px-4 py-2 text-xs font-medium tracking-wider uppercase ${color}`}>{label}</p>
+                    {results[key].map((item) => {
+                      const selected = allResults[selectedIndex]?.type === type && allResults[selectedIndex]?.id === item.id;
+                      const title = cleanPostExcerpt(item.name || item.title?.rendered || "", 160);
+                      const excerpt = type === 'page' ? "" : cleanPostExcerpt(item.description || item.excerpt?.rendered || "", 140);
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => handleResultClick(type, item.slug)}
+                          className={`w-full min-w-0 px-4 py-3 text-left transition-colors hover:bg-[#04737d]/5 ${selected ? 'bg-[#04737d]/5' : ''}`}
+                        >
+                          <h4 className="text-sm font-medium text-gray-900">{title}</h4>
+                          {excerpt && <p className="mt-1 line-clamp-1 text-xs text-gray-600">{excerpt}</p>}
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
-
-                {/* Blog Posts */}
-                {results.posts.length > 0 && (
-                  <div className="mb-3">
-                    <p className="px-4 py-2 text-xs font-medium text-[#fd9300] tracking-wider uppercase bg-[#fd9300]/5">
-                      Статии
-                    </p>
-                    {results.posts.map((post, index) => (
-                      <button
-                        key={post.id}
-                        onClick={() => handleResultClick('post', post.slug)}
-                        className={`text-left px-4 py-3 hover:bg-[#04737d]/5 transition-colors w-auto min-w-0 ${
-                          selectedIndex === results.categories.length + index ? 'bg-[#04737d]/5' : ''
-                        }`}
-                        style={{ width: '100%' }}
-                      >
-                        <h4 className="text-sm font-medium text-gray-900 mb-1"
-                            dangerouslySetInnerHTML={{ __html: post.title.rendered }}
-                        />
-                        {post.excerpt?.rendered && (
-                          <p className="text-xs text-gray-600 line-clamp-1"
-                             dangerouslySetInnerHTML={{ __html: post.excerpt.rendered }}
-                          />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {/* Pages */}
-                {results.pages.length > 0 && (
-                  <div>
-                    <p className="px-4 py-2 text-xs font-medium text-gray-600 tracking-wider uppercase bg-gray-50">
-                      Страници
-                    </p>
-                    {results.pages.map((page, index) => (
-                      <button
-                        key={page.id}
-                        onClick={() => handleResultClick('page', page.slug)}
-                        className={`text-left px-4 py-3 hover:bg-[#04737d]/5 transition-colors w-auto min-w-0 ${
-                          selectedIndex === results.categories.length + results.posts.length + index ? 'bg-[#04737d]/5' : ''
-                        }`}
-                        style={{ width: '100%' }}
-                      >
-                        <h4 className="text-sm font-medium text-gray-900"
-                            dangerouslySetInnerHTML={{ __html: page.title.rendered }}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
+                ))}
               </div>
             )}
           </div>

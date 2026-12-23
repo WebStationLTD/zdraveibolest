@@ -1,4 +1,10 @@
 import { writeFileSync } from "fs";
+import {
+  getClinicalStudyPath,
+  isMigratedStudySlug,
+  isPublicClinicalStudy,
+  LEGACY_STUDY_CATEGORY_ID,
+} from "../lib/clinical-study-routing.js";
 
 const SITE = "https://zdraveibolest.bg";
 const WP =
@@ -29,8 +35,14 @@ const cats = await fetch(
   `${WP}/categories?per_page=100&hide_empty=false`
 ).then((r) => r.json());
 const posts = await fetch(
-  `${WP}/posts?status=publish&per_page=100&_fields=slug,title,categories`
-).then((r) => r.json());
+  `${WP}/posts?status=publish&categories_exclude=${LEGACY_STUDY_CATEGORY_ID}&per_page=100&_fields=slug,title,categories`
+).then((r) => r.json()).then((items) => items.filter(({ slug }) => !isMigratedStudySlug(slug)));
+const studies = await fetch(
+  `${WP}/clinical-studies?status=publish&per_page=100&_fields=slug,title,status`
+).then((r) => {
+  if (!r.ok) throw new Error(`Clinical studies request failed (${r.status})`);
+  return r.json();
+}).then((items) => items.filter(isPublicClinicalStudy));
 
 const therapeuticIds = [
   [6, "Пулмология"],
@@ -138,6 +150,9 @@ lines.push(
 lines.push(
   `- [Често задавани въпроси](${SITE}/chesto-zadavani-vaprosi): FAQ за безопасност, права и възнаграждение.`
 );
+for (const study of studies) {
+  lines.push(`- [${stripHtml(study.title?.rendered)}](${SITE}${getClinicalStudyPath(study.slug)})`);
+}
 lines.push("");
 
 const byCat = {};
